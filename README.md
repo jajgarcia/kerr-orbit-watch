@@ -1,20 +1,19 @@
-# Kerr Motion · 4.0-test2
+# Kerr Motion · 4.0-test3
 
 This Wear OS prototype uses its own application ID, org.kerrorbit.motionlab. It can coexist with Kerr Orbit 3.0.1. It does not replace the Play build, send telemetry, request permissions or include an executable. Keep the installed production face as a fallback.
 
-## Returning from the spectrum
+## Switching views
 
-This APK updates the original Kerr Motion test1 package in place using the same test certificate and a higher version code (40002). The Continuous controller requests playback on both visibility and tap events. The other motion modes, image resources and view order are unchanged.
+Test 3 updates the earlier Kerr Motion prototypes in place with version code 40003 and the same certificate. The Customize panel now says **Gas motion · Test 3**. The disk player starts on visibility only. Tapping changes a static overlay, with a separate mask for the model selector in the two-view mode. Continuous playback can keep running behind the spectrum while the watch is awake. Power consumption and Samsung renderer behavior need device testing.
 
-On the watch, select Continuous and tap from the disk to the spectrum. Wait three seconds, return to the disk and watch for at least five seconds without lowering your wrist. Repeat a few times. Try both RELXILL and XILLVER, then enable three-view cycling and repeat. The animation can restart from its first frame. The goal is sustained movement after each return. The event-model regression test checks the requested playback triggers. Only a device test can confirm how the renderer handles them.
+## Short watch test
 
-## Watch test
+1. Start with a responsive watch and a built-in Samsung face. In My Files, extract the watch ZIP. From Wear Installer 2 on the phone, select the extracted APK under Custom APK and install it on the watch.
+2. Open Kerr Motion in Customize. Set **Gas motion · Test 3** to **Off** and save. With three-view cycling disabled, tap the center once and leave the spectrum on screen for a couple of seconds. Tap again to return. If you see a blackout, a time-only display while awake or severe lag, switch to a built-in face from Galaxy Wearable and stop.
+3. If the first test was smooth, try **Continuous while active** for one round trip. Check that the disk moves on return. Switch back to **On wake · 3 seconds** or **Off** for normal use.
+4. The lower switch selects RELXILL or XILLVER. Optional three-view cycling steps through the disk and both spectra with center taps.
 
-1. Open the downloaded APK through Wear Installer 2 on your phone and target the Watch5 Pro. In the gallery select **Kerr Motion**. You can return to **Kerr Orbit** at any time.
-2. Open Customize → Gas motion. Start with **On wake · 3 seconds**. Check raising the wrist from a dark screen and separately from the always-on display. Wear OS starts the animation when the element becomes visible. Whether a particular Samsung transition retriggers it needs hardware confirmation.
-3. Wait for a sharp still. Tap the center to show the spectrum and again to return. Test the lower RELXILL/XILLVER switch. With three-view cycling enabled the center steps through the disk and both spectra. The model label appears below the graph and the parameter line describes the selected disk.
-4. Try **Off** and **Continuous while active**. Confirm that the always-on view stays static and that changing the angle, spin and parameter visibility works. The continuous option is designed to repeat for as long as the active disk is visible.
-5. For battery testing, compare Off and On wake on the same watch for matched intervals on similar days. Keep brightness, always-on setting, radio use and activity similar. Log elapsed hours, start and end charge, wake frequency, delayed first frames and any missed taps. Repeat in reverse order. Compare percentage points lost per hour. Run Continuous separately. Switch back to the original face if necessary.
+The offline simulation in Source/return_check.py checks layer coverage at two animation frames for each geometry. It cannot test the Samsung renderer, touch handling or battery life. See Tests/replay.txt.
 
 ## Implementation
 
@@ -22,7 +21,7 @@ The source includes the display assets, renderer, existing spectra and tests. Ga
 
 ## Rebuild
 
-Run from this directory on a machine with Android Build Tools 36, an API 36 platform, Java 21, Python 3 and Pillow with WebP support. Set BUILD_TOOLS, ANDROID_JAR and optionally WFF_VALIDATOR to absolute paths. Run `bash Source/apk.sh`. Use Android apksigner with your own test key. Signing keys are excluded. A rebuild signed with a different key requires removing only the earlier Kerr Motion prototype before installing it. To check the result use `python3 Source/check.py path-to.apk` and `java -jar memory-footprint.jar --watch-face path-to.apk`.
+Run from this directory on a machine with Android Build Tools 36, an API 36 platform, Java 21, Python 3 and Pillow with WebP support. Set BUILD_TOOLS, ANDROID_JAR and optionally WFF_VALIDATOR to absolute paths. Run `bash Source/apk.sh`. Use Android apksigner with your own test key. Signing keys are excluded. A rebuild signed with a different key requires removing only the earlier Kerr Motion prototype before installing it. To check the result use `python3 Source/check.py path-to.apk` and `python3 Source/return_check.py path-to.apk` and `java -jar memory-footprint.jar --watch-face path-to.apk`.
 
 For optional motion regeneration on Linux with libpng and OpenMP, the commands below recreate the intermediate ray cache and animation frames. About 1.5 GB of temporary space is needed. The static chart layers and controls are already included. No XSPEC session or website is required.
 

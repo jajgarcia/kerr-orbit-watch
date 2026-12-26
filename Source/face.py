@@ -12,7 +12,7 @@ def dim(obj,a=0): n(obj,'Variant',mode='AMBIENT',target='alpha',value=a)
 def save(node,fn):
     xml.indent(node,space='  ')
     xml.ElementTree(node).write(home/'res'/fn,encoding='utf-8',xml_declaration=True)
-words={'watch_face_name':'Kerr Motion','gas':'Gas motion','quiet':'Off','wake':'On wake · 3 seconds','loop':'Continuous while active','inclination':'Inclination','spin':'Spin',
+words={'watch_face_name':'Kerr Motion','gas':'Gas motion · Test 3','quiet':'Off','wake':'On wake · 3 seconds','loop':'Continuous while active','inclination':'Inclination','spin':'Spin',
        'by_time':'Follow local time','by_charge':'Follow watch battery',
        'inc30':'30°','inc60':'60°','inc75':'75°','spin0':'0','spin998':'0.998',
        'parameters':'Show parameters','cycle':'Tap to cycle 3 views',
@@ -45,6 +45,7 @@ def tap(node,t,res,y,h):
     n(item,'ScreenReader',stringId=t)
     images=n(item,'Images',change='TAP')
     for img in res: n(images,'Image',resource=img)
+    return item
 def date(node,ambient=False):
     item=n(node,'PartText',name='Date',x=14,y=314,width=410,height=34,alpha=0 if ambient else 255)
     dim(item,129 if ambient else 0)
@@ -92,43 +93,35 @@ for visible in ['TRUE','FALSE']:
         i=level('HOUR_0_23','inclination',[9,12,15,18],{0:1,3:2,4:3},ii)
         a=level('BATTERY_PERCENT','spin',[20,40,60,80],{0:1,4:2},ss)
         layer=branch(c,key,i+' && '+a)
-        def motion(node,cycle):
-            t='all_control' if cycle else 'view_control'
-            if cycle:
-                still(node,'Readout','legend_'+tag,**frame(348,61))
-                if pre:still(node,'Cover','cover',**frame(374,35))
-            switch=choose(node)
-            stopped=branch(switch,'off_'+t+key,match('gas',1))
-            if cycle:
-                tap(stopped,t,['thumb_'+tag,'plot_curve_'+tag,'plot_local_i'+str(angle)],105,243)
-            else:
-                tap(stopped,t,['thumb_'+tag,'mask'],105,243)
-            loop=branch(switch,'loop_'+t+key,match('gas',2))
-            wake=n(switch,'Default')
-            for parent,repeats in [(wake,'FALSE'),(loop,'TRUE')]:
-                part=n(parent,'PartAnimatedImage',name=t,**frame(105,243))
-                dim(part)
-                n(part,'ScreenReader',stringId=t)
-                # Changing a nested image doesn't necessarily re-show its parent.
-                # Explicitly fire playback on a view tap as well as on visibility.
-                if repeats=='TRUE':
-                    n(part,'AnimationController',play='ON_VISIBLE TAP',repeat='TRUE',
-                      resumePlayBack='FALSE',beforePlaying='FIRST_FRAME',afterPlaying='DO_NOTHING')
-                else:
-                    n(part,'AnimationController',play='ON_VISIBLE',repeat='FALSE',loopCount=2,
-                      resumePlayBack='FALSE',beforePlaying='FIRST_FRAME',afterPlaying='THUMBNAIL')
-                images=n(part,'AnimatedImages',change='TAP')
-                n(images,'AnimatedImage',resource='orbit_'+tag,format='WEBP',thumbnail='thumb_'+tag)
-                for stillname in (['plot_curve_'+tag,'plot_local_i'+str(angle)] if cycle else ['mask']):
-                    n(images,'AnimatedImage',resource=stillname,format='IMAGE',thumbnail=stillname)
+        # Keep the disk permanently mounted. Taps affect only ordinary PNGs.
+        # One instance of the player per geometry, shared by both navigation modes.
+        switch=choose(layer)
+        stopped=branch(switch,'off_'+key,match('gas',1))
+        still(stopped,'Disk','thumb_'+tag,**frame(105,243))
+        loop=branch(switch,'loop_'+key,match('gas',2))
+        wake=n(switch,'Default')
+        for parent,continuous in [(wake,False),(loop,True)]:
+            part=n(parent,'PartAnimatedImage',name='Gas flow',**frame(105,243))
+            dim(part)
+            opts=dict(repeat='TRUE') if continuous else dict(repeat='FALSE',loopCount=2,afterPlaying='THUMBNAIL')
+            n(part,'AnimationController',play='ON_VISIBLE',resumePlayBack='FALSE',
+                beforePlaying='FIRST_FRAME',**opts)
+            n(part,'AnimatedImage',resource='orbit_'+tag,format='WEBP',thumbnail='thumb_'+tag)
+        date(layer)
         modes=choose(layer)
         seq=branch(modes,'cycle_'+key,match('cycle','TRUE'))
-        date(seq)
-        motion(seq,True)
+        still(seq,'Readout','legend_'+tag,**frame(348,61))
+        if pre:still(seq,'Cover','cover',**frame(374,35))
+        tap(seq,'all_control',['window_clear','plot_curve_'+tag,'plot_local_i'+str(angle)],105,243)
         direct=n(modes,'Default')
-        tap(direct,'model_control',[pre+'rel_'+tag,pre+'x_i'+str(angle)],105,height)
-        date(direct)
-        motion(direct,False)
+        # Mask only the static spectral panel, never the clock, disk, or dial.
+        # The bottom strip stays open so the model selector is always usable.
+        panel=n(direct,'Group',name='Spectrum panel',**frame(105,height))
+        tap(panel,'model_control',[pre+'rel_'+tag,pre+'x_i'+str(angle)],0,height)
+        strip=n(panel,'PartDraw',name='Footer aperture',renderMode='MASK',**frame(243,height-243))
+        n(n(strip,'Rectangle',**frame(0,height-243)),'Fill',color='#FFFFFF')
+        top=tap(panel,'view_control',['window_clear','window_solid'],0,243)
+        top.set('renderMode','MASK')
         still(layer,'Indices','indices',**frame())
 clock=n(scene,'DigitalClock',**frame(25,108))
 dim(clock,149)

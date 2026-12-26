@@ -1,2 +1,2 @@
-Event model requests playback on all 800 returns across 100 continuous-mode branches.
-Baseline had zero tap replay requests. All non-controller XML and other packaged res/ assets match test1.
+PASS. Offline compositing simulation for 25 geometries and two parameter settings, two disk frames each, both models and both navigation modes.
+Validated panel coverage, date marker, footer, and restored disk pixels. No device, lifecycle, touch dispatch or battery test.

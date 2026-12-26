@@ -1,40 +1,67 @@
-"""Check the tap/replay wiring under a persistent parent. This models events, not Samsung firmware."""
-import sys
+"""Simulate static masks using actual resources. Does not emulate Wear OS tap delivery or lifecycle."""
+import io, sys, zipfile, xml.etree.ElementTree as ET
 from pathlib import Path
-import xml.etree.ElementTree as ET
-from zipfile import ZipFile
-def wf(f):
-    with ZipFile(f) as z:return ET.fromstring(z.read("res/raw/watchface.xml"))
-def returns(root):
-    count=restart=0
-    for part in root.iter('PartAnimatedImage'):
-        ctl=part.find('AnimationController')
-        if ctl.get('repeat')!='TRUE':continue
-        group=part.find('AnimatedImages')
-        views=group.findall('AnimatedImage')
-        assert group.get('change')=='TAP'
-        assert views[0].get('format')=='WEBP'
-        assert len(views) in [2,3] and all(v.get('format')=='IMAGE' for v in views[1:])
-        triggers=ctl.get('play').split()
-        assert 'ON_VISIBLE' in triggers
-        # Parent remains visible. Replacing the child drops its animation state.
-        i=0
-        for tap in range(8*len(views)):
-            i=(i+1)%len(views)
-            if i==0:
-                count+=1
-                if 'TAP' in triggers:restart+=1
-    return restart,count
-new=wf(sys.argv[1])
-assert returns(new)==(800,800)
-print('Event model requests playback on all 800 returns across 100 continuous-mode branches.')
-if len(sys.argv)>2:
-    old=wf(sys.argv[2])
-    assert returns(old)==(0,800)
-    for a,b in zip(old.iter('AnimationController'),new.iter('AnimationController')):
-        if a.get('repeat')=='TRUE':a.attrib=b.attrib.copy()
-    assert ET.tostring(new)==ET.tostring(old)
-    with ZipFile(sys.argv[1]) as z,ZipFile(sys.argv[2]) as prev:
-        assets=lambda f:{k:f.read(k) for k in f.namelist() if k.startswith('res/') and k!='res/raw/watchface.xml'}
-        assert assets(z)==assets(prev)
-    print('Baseline had zero tap replay requests. All non-controller XML and other packaged res/ assets match test1.')
+from PIL import Image
+apk=zipfile.ZipFile(sys.argv[1])
+wf=ET.fromstring(apk.read('res/raw/watchface.xml'))
+assets={Path(n).stem:n for n in apk.namelist() if n.endswith(('.png','.webp'))}
+def read(name,frame=0):
+    with Image.open(io.BytesIO(apk.read(assets[name]))) as im:
+        im.seek(frame)
+        return im.convert('RGBA')
+def opts(parent,key):
+    images=parent.find("PartImage[@name='"+key+"']/Images")
+    assert images.get("change")=="TAP"
+    return [read(i.get('resource')) for i in images]
+total=0
+for branch in wf.findall('Scene/BooleanConfiguration/BooleanOption/Group/Condition/Compare'):
+    branches=branch.findall('Condition')
+    if len(branches)!=2:continue
+    ctrl,modes=branches
+    player=next(p for p in ctrl.iter('PartAnimatedImage') if p.find('AnimationController').get('repeat')=='TRUE')
+    assert player.find('AnimationController').get('play')=='ON_VISIBLE'
+    gas=player.find('AnimatedImage').get('resource')
+    panel=modes.find('Default/Group')
+    h=int(panel.get('height'))
+    assert panel.find("PartImage[@name='view_control']").get('renderMode')=='MASK'
+    clear,solid=opts(panel,'view_control')
+    strip=panel.find('PartDraw')
+    assert strip.get('renderMode')=='MASK' and int(strip.get('y'))==243 and int(strip.get('height'))==h-243
+    masks=[]
+    for win in (clear,solid):
+        mask=Image.new('L',(438,h),255)
+        mask.paste(win.getchannel('A'),(0,0))
+        masks.append(mask)
+    assert masks[0].crop((1,0,437,243)).getextrema()==(0,0)
+    assert masks[1].getextrema()==(255,255)
+    under=[]
+    for f in (0,6):
+        bg=Image.new('RGBA',(438,h),'black')
+        bg.alpha_composite(read(gas,f).resize((438,243)))
+        bg.paste('white',(120,220,318,230)) # stand-in for date
+        under.append(bg)
+    region=(1,0,437,243)
+    assert under[0].crop(region).tobytes()!=under[1].crop(region).tobytes()
+    rel,local=opts(panel,'model_control')
+    assert rel.tobytes()!=local.tobytes()
+    for chart in (rel,local):
+        assert chart.size==(438,h) and chart.getextrema()[-1]==(255,255)
+        for bg in under:
+            opened=Image.composite(chart,bg,masks[1])
+            assert opened.tobytes()==chart.tobytes()
+            closed=Image.composite(chart,bg,masks[0])
+            assert closed.crop(region).tobytes()==bg.crop(region).tobytes()
+            footer=(0,243,438,h)
+            assert closed.crop(footer).tobytes()==chart.crop(footer).tobytes()
+    start,first,second=opts(modes.find('Compare'),'all_control')
+    assert start.tobytes()==clear.tobytes()
+    assert first.tobytes()!=second.tobytes()
+    for bg in under:
+        for i,overlay in enumerate([start,first,second,start]):
+            out=Image.alpha_composite(bg.crop((0,0,438,243)),overlay)
+            expected=bg if i in (0,3) else overlay
+            assert out.crop(region).tobytes()==expected.crop(region).tobytes()
+    total+=1
+assert total==50
+print('PASS. Offline compositing simulation for 25 geometries and two parameter settings, two disk frames each, both models and both navigation modes.')
+print('Validated panel coverage, date marker, footer, and restored disk pixels. No device, lifecycle, touch dispatch or battery test.')

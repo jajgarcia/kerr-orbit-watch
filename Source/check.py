@@ -103,6 +103,7 @@ def choices(c):
     return [(expr[o.get('expression')],o) for o in c.findall('Compare')]
 def show(item):return [img.get('resource') for img in item.findall('Images/Image')]
 def taps(el):return [(n.get('name'),show(n)) for n in el.findall('PartImage')]
+assert wf.find('.//AnimatedImages') is None
 count=0
 for visible in ['TRUE','FALSE']:
     group=scene.find(f'BooleanConfiguration/BooleanOption[@id="{visible}"]/Group')
@@ -123,45 +124,42 @@ for visible in ['TRUE','FALSE']:
         a=[(0,250,500,750,998)[min(batt//20,4)],0,998][ms]
         key=f'a{a}_i{i}'
         if branch not in tested:
-            c=branch.find('Condition')
-            (mode,seq),=choices(c)
-            direct=c.find('Default')
+            ctrl,modes=branch.findall('Condition')
+            assert list(branch).index(ctrl)<list(branch).index(branch.find('PartText'))<list(branch).index(modes)
+            assert branch.find('PartText').get('name')=='Date'
+            assert branch.find('PartImage/Image').get('resource')=='indices'
+            for gas in ['0','1','2']:
+                picked=[el for fn,el in choices(ctrl) if fn({'CONFIGURATION.gas':gas})]
+                assert len(picked)<=1
+                panel=picked[0] if picked else ctrl.find('Default')
+                if gas=='1':
+                    assert panel.find('PartImage/Image').get('resource')=='thumb_'+key
+                    assert panel.find('PartAnimatedImage') is None
+                    continue
+                part=panel.find('PartAnimatedImage')
+                assert part.find('Variant[@mode="AMBIENT"]').get('value')=='0'
+                assert part.get('y')=='105' and part.get('height')=='243'
+                model=part.find('AnimatedImage')
+                assert model.get('resource')=='orbit_'+key and model.get('thumbnail')=='thumb_'+key
+                assert model.get('format')=='WEBP' and len(part.findall('AnimatedImage'))==1
+                controller=part.find('AnimationController')
+                assert controller.get('play')=='ON_VISIBLE'
+                assert controller.get('repeat')==('TRUE' if gas=='2' else 'FALSE')
+                if gas=='2':assert controller.get('loopCount') is None
+                else:assert controller.get('loopCount')=='2' and controller.get('afterPlaying')=='THUMBNAIL'
+            (mode,seq),=choices(modes)
+            direct=modes.find('Default/Group')
             assert mode({'CONFIGURATION.cycle':'TRUE'}) and not mode({'CONFIGURATION.cycle':'FALSE'})
-            assert taps(direct)==[('model_control',[pre+'rel_'+key,pre+'x_i'+str(i)])]
-            for node,iscycle in [(seq,True),(direct,False)]:
-                assert node.find('PartText').get('name')=='Date'
-                ctl='all_control' if iscycle else 'view_control'
-                tail=['plot_curve_'+key,'plot_local_i'+str(i)] if iscycle else ['mask']
-                if iscycle:
-                    assert node.find('PartImage/Image').get('resource')=='legend_'+key
-                    assert bool(node.find('PartImage[@name="Cover"]') is not None)==bool(pre)
-                ctrl=node.find('Condition')
-                for gas in ['0','1','2']:
-                    picked=[el for fn,el in choices(ctrl) if fn({'CONFIGURATION.gas':gas})]
-                    assert len(picked)<=1
-                    panel=picked[0] if picked else ctrl.find('Default')
-                    if gas=='1':
-                        assert taps(panel)==[(ctl,['thumb_'+key]+tail)]
-                        assert panel.find('PartAnimatedImage') is None
-                        continue
-                    part=panel.find('PartAnimatedImage')
-                    assert part.get('name')==ctl
-                    assert part.find('Variant[@mode="AMBIENT"]').get('value')=='0'
-                    assert int(part.get('y'))+int(part.get('height'))==348
-                    controller=part.find('AnimationController')
-                    if gas=='2':
-                        assert set(controller.get('play').split())=={'ON_VISIBLE','TAP'}
-                        assert controller.get('repeat')=='TRUE'
-                        assert controller.get('loopCount') is None
-                        assert controller.get('afterPlaying')=='DO_NOTHING'
-                    else:
-                        assert controller.get('play')=='ON_VISIBLE'
-                        assert controller.get('repeat')=='FALSE'
-                        assert controller.get('loopCount')=='2' and controller.get('afterPlaying')=='THUMBNAIL'
-                    assert part.find('AnimatedImages').get('change')=='TAP'
-                    children=part.findall('AnimatedImages/AnimatedImage')
-                    assert [c.get('resource') for c in children]==['orbit_'+key]+tail
-                    assert children[0].get('thumbnail')=='thumb_'+key
+            assert seq.find('PartImage/Image').get('resource')=='legend_'+key
+            assert (seq.find('PartImage[@name="Cover"]') is not None)==bool(pre)
+            assert show(seq.find('PartImage[@name="all_control"]'))==['window_clear','plot_curve_'+key,'plot_local_i'+str(i)]
+            assert taps(direct)==[('model_control',[pre+'rel_'+key,pre+'x_i'+str(i)]),('view_control',['window_clear','window_solid'])]
+            assert direct.get('y')=='105' and int(direct.get('height'))==(269 if pre else 304)
+            assert direct.find('PartImage[@name="view_control"]').get('renderMode')=='MASK'
+            strip=direct.find('PartDraw[@renderMode="MASK"]')
+            assert strip.get('y')=='243' and int(strip.get('height'))==(26 if pre else 61)
+            assert modes.find('.//PartAnimatedImage') is None and ctrl.find('.//Images') is None
+            assert all(el.get('change')=='TAP' for el in modes.iter('Images'))
             tested.add(branch)
         assert branch.get('expression')==('clean_' if pre else 'full_')+key
         count+=6
