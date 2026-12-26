@@ -1,3 +1,15 @@
+KERR ORBIT    /    Optional v1.1 update
+
+Version code 2. Install the included APK over version 1.0. The package
+name and signing certificate are unchanged. The update has been checked
+with the WFF validator and Android SDK, and awaits testing on a watch.
+
+The new Show date switch defaults to off. Hold the face and use Customize
+to turn the date back on. The switch covers both active views and ambient
+mode. With the date hidden, the RELXILL mark sits 22 pixels higher. Enabling
+the date restores the original layout. Tap the dial as before to switch views.
+The separate web preview still shows the original design.
+
 KERR ORBIT    /    Source and model notes
 
 THE X-RAY SPECTRUM
@@ -62,7 +74,7 @@ vertical scale, labels and peak windows in model/dial.cjs as needed.
 
 The clock layout, bitmap assets and preview should be revised together if
 the design changes. The picker preview is res/drawable-nodpi/preview.png.
-The web preview embeds a snapshot of the design.
+The web preview shows the original version with the date.
 
 To rebuild from this folder on macOS or Linux, install a JDK with keytool,
 Android SDK Platform 35 and Build-Tools 35.0.0. Set ANDROID_HOME if your

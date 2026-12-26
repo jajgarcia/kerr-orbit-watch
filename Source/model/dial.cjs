@@ -16,15 +16,15 @@ const iron=dots(5,7),hump=dots(15,40);
 function curve(x,y){
  return model.map(([e,_,v],i)=>(i?'L':'M')+x(e).toFixed(3)+' '+y(v).toFixed(3)).join(' ');
 }
-function ticks(){
+function ticks(labelY=382){
  let markup=`<defs><radialGradient id="fade"><stop offset="90%" stop-opacity="0"/><stop offset="100%" stop-opacity=".86"/></radialGradient></defs>
  <circle cx="219" cy="219" r="219" fill="url(#fade)"/>`;
  for(let i=0;i<60;i++){
    const hour=i%5===0, quarter=i%15===0, g=quarter?16:hour?11:5;
    markup+=`<path d="M219 7v${g}" stroke="${quarter?'#ffd088':hour?'#d4be9e':'#71695e'}" stroke-width="${quarter?3.6:hour?2.8:1.45}" transform="rotate(${i*6} 219 219)" />`;
  }
- const logo=curve(e=>147+Math.log10(e)*18,p=>382-(p-.4)*24);
- markup+=`<path d="${logo}" fill="none" stroke="#f8b65d" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/><text x="242" y="382" font-size="20" letter-spacing="3.4" fill="#f5b966">RELXILL</text>`;
+ const logo=curve(e=>147+Math.log10(e)*18,p=>labelY-(p-.4)*24);
+ markup+=`<path d="${logo}" fill="none" stroke="#f8b65d" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/><text x="242" y="${labelY}" font-size="20" letter-spacing="3.4" fill="#f5b966">RELXILL</text>`;
  return svg(markup);
 }
 function spectrum(){
@@ -74,7 +74,7 @@ function ambient(){
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM||undefined,args:['--no-sandbox']});
  try{
    const p=await browser.newPage({viewport:{width:438,height:438},deviceScaleFactor:2});
-   for(let [name,layer] of Object.entries({indices:ticks(),spectrum:spectrum(),ambient:ambient()})){
+   for(let [name,layer] of Object.entries({indices:ticks(),indices_clean:ticks(360),spectrum:spectrum(),ambient:ambient()})){
      await p.setContent(`<!doctype html><style>${font}body{margin:0;background:transparent}svg{display:block}</style>${layer}`);
      await p.evaluate(()=>document.fonts.ready);
      await p.screenshot({path:path.join(out,name+'.png'),omitBackground:true,scale:'css'});
