@@ -16,7 +16,7 @@ const iron=dots(5,7),hump=dots(15,40);
 function curve(x,y){
  return model.map(([e,_,v],i)=>(i?'L':'M')+x(e).toFixed(3)+' '+y(v).toFixed(3)).join(' ');
 }
-function ticks(labelY=382){
+function marks(labelY=382){
  let markup=`<defs><radialGradient id="fade"><stop offset="90%" stop-opacity="0"/><stop offset="100%" stop-opacity=".86"/></radialGradient></defs>
  <circle cx="219" cy="219" r="219" fill="url(#fade)"/>`;
  for(let i=0;i<60;i++){
@@ -25,11 +25,12 @@ function ticks(labelY=382){
  }
  const logo=curve(e=>147+Math.log10(e)*18,p=>labelY-(p-.4)*24);
  markup+=`<path d="${logo}" fill="none" stroke="#f8b65d" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/><text x="242" y="${labelY}" font-size="20" letter-spacing="3.4" fill="#f5b966">RELXILL</text>`;
- return svg(markup);
+ return markup;
 }
-function spectrum(){
+function spectrum(withMarks=true){
  const d=curve(X,Y);
  let m=`<rect width="438" height="438" fill="black"/>
+ <g transform="translate(0 12)">
  <defs>
   <linearGradient id="under" x1="0%" y1="0%" x2="0%" y2="100%">
    <stop stop-color="#ffa530" stop-opacity=".36"/><stop offset=".55" stop-color="#b9610c" stop-opacity=".17"/><stop offset="1" stop-color="#b0490a" stop-opacity=".015"/>
@@ -46,22 +47,20 @@ function spectrum(){
     for(let j=2;j<10;j++)if(j!=3)m+=`<path d="M${X(i*j)} 260 v3.5" stroke="#716452"/>`;
  }
  for(let p of [.5,.75,1]){
-    m+=`<path d="M58 ${Y(p)} H381" stroke="#443a30" stroke-width="1" stroke-dasharray="3 5"/>
-    <text x="54" y="${Y(p)+6}" font-size="16" text-anchor="end" fill="#b7ab9b">${p==.75?'0.75':p==.5?'0.5':'1'}</text>`;
+    m+=`<path d="M62 ${Y(p)} H380" stroke="#40372e" stroke-width="1" stroke-dasharray="3 5"/>`;
  }
  m+=`<path stroke="#9a896c" stroke-width="1.3" fill="none" d="M62 153 V260 H380"/>
    <path d="${d} L380 260 H62 Z" fill="url(#under)"/>
    <g stroke-linecap="round" stroke-linejoin="round" fill="none">
    <path d="${d}" stroke="#ffa83d" stroke-width="5" opacity=".54" filter="url(#glow)"/>
    <path d="${d}" stroke="url(#flux)" stroke-width="3.15"/></g>
-   <text x="86" y="138" font-size="18" fill="#c1b9ae">E²N(E)</text>
    `;
  for(let [datum,desc] of [[iron,'Fe K'],[hump,'Compton']]){
      const x=X(datum[0]), y=Y(datum[2]);
      m+=`<text x="${x}" y="${y-22}" font-size="18" fill="#ffce86">${desc}</text><path d="M${x} ${y-16}v9" stroke="#b78a56" stroke-width="1.35"/><circle cx="${x}" cy="${y}" fill="#fff1ca" stroke="#fbad46" stroke-width="1.25" r="3.35"/>`;
  }
  m+=`<text x="220" y="309" font-size="17" fill="#b6a993">Energy (keV)</text>`;
- return svg(m);
+ return svg(m+'</g>'+(withMarks?marks(360):''));
 }
 function ambient(){
  return svg(`<g fill="none" stroke-linecap="round" transform="rotate(-6 219 220)">
@@ -74,10 +73,12 @@ function ambient(){
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM||undefined,args:['--no-sandbox']});
  try{
    const p=await browser.newPage({viewport:{width:438,height:438},deviceScaleFactor:2});
-   for(let [name,layer] of Object.entries({indices:ticks(),indices_clean:ticks(360),spectrum:spectrum(),ambient:ambient()})){
+   const layers={indices:svg(marks()),spectrum:spectrum(),ambient:ambient()};
+   if(process.env.BACKGROUND_OUT) layers.background=spectrum(false);
+   for(let [name,layer] of Object.entries(layers)){
      await p.setContent(`<!doctype html><style>${font}body{margin:0;background:transparent}svg{display:block}</style>${layer}`);
      await p.evaluate(()=>document.fonts.ready);
-     await p.screenshot({path:path.join(out,name+'.png'),omitBackground:true,scale:'css'});
+     await p.screenshot({path:name==='background'?process.env.BACKGROUND_OUT:path.join(out,name+'.png'),omitBackground:true,scale:'css'});
    }
  }finally{await browser.close()}
 })();

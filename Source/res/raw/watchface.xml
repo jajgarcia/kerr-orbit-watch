@@ -2,45 +2,31 @@
 <WatchFace width="438" height="438">
     <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
     <Metadata key="PREVIEW_TIME" value="10:08:09"/>
-    <UserConfigurations>
-        <BooleanConfiguration id="show_date" displayName="date_label"
-            screenReaderText="date_label" defaultValue="FALSE"/>
-    </UserConfigurations>
     <Scene backgroundColor="#000000">
-        <!-- This is the only interactive layer. The system owns its two states. -->
+        <!-- The original black hole, night view and live date sit under the tap layer. -->
+        <PartImage name="Black hole" x="0" y="0" width="438" height="438">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Image resource="horizon"/>
+        </PartImage>
+        <PartImage name="Ambient orbit" x="0" y="0" width="438" height="438" alpha="0">
+            <Variant mode="AMBIENT" target="alpha" value="255"/>
+            <Image resource="ambient"/>
+        </PartImage>
+        <PartText name="Date" x="26" y="316" width="386" height="46">
+            <Variant mode="AMBIENT" target="alpha" value="145"/>
+            <Text align="CENTER" maxLines="1">
+                <Font family="spacebold" size="25" color="#F1E6D6"><Upper><Template>%s  %s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY_Z]"/><Parameter expression="[MONTH_S]"/></Template></Upper></Font>
+            </Text>
+        </PartText>
+        <!-- Only one tap target. The clear dial reveals the date. The opaque plot covers it.
+             The clock and seconds marker sit above either image. -->
         <PartImage name="Observation" x="0" y="0" width="438" height="438">
             <Variant mode="AMBIENT" target="alpha" value="0"/>
             <ScreenReader stringId="switch_view"/>
             <Images change="TAP">
-                <Image resource="horizon"/>
+                <Image resource="indices"/>
                 <Image resource="spectrum"/>
             </Images>
-        </PartImage>
-        <BooleanConfiguration id="show_date">
-            <BooleanOption id="TRUE">
-                <Group name="Original layout" x="0" y="0" width="438" height="438">
-                    <PartImage name="Indices" x="0" y="0" width="438" height="438">
-                        <Variant mode="AMBIENT" target="alpha" value="0"/>
-                        <Image resource="indices"/>
-                    </PartImage>
-                    <PartText name="Date" x="26" y="316" width="386" height="46">
-                        <Variant mode="AMBIENT" target="alpha" value="145"/>
-                        <Text align="CENTER" maxLines="1">
-                            <Font family="spacebold" size="25" color="#F1E6D6"><Upper><Template>%s  %s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY_Z]"/><Parameter expression="[MONTH_S]"/></Template></Upper></Font>
-                        </Text>
-                    </PartText>
-                </Group>
-            </BooleanOption>
-            <BooleanOption id="FALSE">
-                <PartImage name="Raised signature" x="0" y="0" width="438" height="438">
-                    <Variant mode="AMBIENT" target="alpha" value="0"/>
-                    <Image resource="indices_clean"/>
-                </PartImage>
-            </BooleanOption>
-        </BooleanConfiguration>
-        <PartImage name="Ambient orbit" x="0" y="0" width="438" height="438" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="255"/>
-            <Image resource="ambient"/>
         </PartImage>
         <DigitalClock x="0" y="25" width="438" height="108">
             <Variant mode="AMBIENT" target="alpha" value="149"/>
