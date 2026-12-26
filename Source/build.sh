@@ -1,29 +1,22 @@
 #!/bin/bash
-# Build a personal, resource-only Wear OS watch face with the Android SDK.
+# Build the code-free Wear OS app bundle with SDK tools and bundletool.
 set -euo pipefail
 cd "$(dirname "$0")"
 sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/Library/Android/sdk}}"
-bt="${BUILD_TOOLS:-$sdk/build-tools/35.0.0}"
-platform="${ANDROID_JAR:-$sdk/platforms/android-35/android.jar}"
-dest="${OUT_DIR:-$PWD/build}"
-keystore="${SIGNING_KEY:-$HOME/.kerrorbit/personal.p12}"
-mkdir -p "$dest"
-if [[ ! -x "$bt/aapt2" || ! -f "$platform" ]]; then
-    echo "Set BUILD_TOOLS and ANDROID_JAR to your installed Android SDK files." >&2
-    exit 1
-fi
-if [[ ! -e "$keystore" ]]; then
-    echo "Create a signing key and keep it for future updates."
-    mkdir -p "$(dirname "$keystore")"
-    (umask 077; keytool -genkeypair -storetype PKCS12 -keystore "$keystore" -alias orbit -keyalg RSA -keysize 3072 -validity 10000 -dname "CN=Kerr Orbit Personal")
-fi
-"$bt/aapt2" compile --dir res -o "$dest/res.zip" --no-crunch
-"$bt/aapt2" link -I "$platform" --manifest AndroidManifest.xml -o "$dest/unsigned.apk" "$dest/res.zip" -0 ttf -0 png -0 xml
-"$bt/zipalign" -f 4 "$dest/unsigned.apk" "$dest/aligned.apk"
-set --
-if [[ -n "${KERR_SIGN_PASS:-}" ]]; then
-    set -- --ks-pass env:KERR_SIGN_PASS
-fi
-"$bt/apksigner" sign --ks "$keystore" --ks-key-alias orbit "$@" --v4-signing-enabled false --out "$dest/KerrOrbit.apk" "$dest/aligned.apk"
-"$bt/apksigner" verify --verbose --print-certs "$dest/KerrOrbit.apk"
-"$bt/zipalign" -c 4 "$dest/KerrOrbit.apk"
+bt="${BUILD_TOOLS:-$sdk/build-tools/36.0.0}"
+platform="${ANDROID_JAR:-$sdk/platforms/android-36/android.jar}"
+: "${BUNDLETOOL:?Set BUNDLETOOL to the full path of the bundletool-all jar}"
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+mkdir -p "$work/module/manifest" ../Bundle
+python3 face.py
+if [[ -n "${WFF_VALIDATOR:-}" ]];then java -jar "$WFF_VALIDATOR" 1 res/raw/watchface.xml;fi
+"$bt/aapt2" compile --dir res --no-crunch -o "$work/resources.zip"
+"$bt/aapt2" link -I "$platform" --manifest AndroidManifest.xml --proto-format -o "$work/proto.apk" "$work/resources.zip" -0 ttf -0 png -0 xml
+unzip -qo "$work/proto.apk" -d "$work/module"
+mv "$work/module/AndroidManifest.xml" "$work/module/manifest/"
+(cd "$work/module" && zip -qr "$work/base.zip" manifest res resources.pb)
+printf '%s\n' '{"optimizations":{"splitsConfig":{"splitDimension":[{"value":"LANGUAGE","negate":true},{"value":"SCREEN_DENSITY","negate":true},{"value":"ABI","negate":true}]}}}' > "$work/bundle.json"
+java -jar "$BUNDLETOOL" build-bundle --modules="$work/base.zip" --config="$work/bundle.json" --output="$work/KerrOrbit.aab"
+java -jar "$BUNDLETOOL" validate --bundle="$work/KerrOrbit.aab"
+cp "$work/KerrOrbit.aab" ../Bundle/KerrOrbit-unsigned.aab

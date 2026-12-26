@@ -1,0 +1,4 @@
+117 packaged graphics. All referenced resources present with matching dimensions.
+No executable code or requested permissions in the watch package.
+29088 clock, charge and manual choice combinations matched. All 56 branches reference the expected images in both tap modes.
+Listing dimensions checked. Physical tap behavior and device appearance require device testing.

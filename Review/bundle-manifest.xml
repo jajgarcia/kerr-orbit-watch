@@ -1,0 +1,15 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="36" android:compileSdkVersionCodename="16" android:versionCode="30001" android:versionName="3.0.0" package="org.kerrorbit.wear" platformBuildVersionCode="36" platformBuildVersionName="16">
+      
+  <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="36"/>
+      
+  <uses-feature android:name="android.hardware.type.watch" android:required="true"/>
+      
+  <application android:allowBackup="false" android:hasCode="false" android:icon="@drawable/preview" android:label="@string/watch_face_name">
+            
+    <meta-data android:name="com.google.android.wearable.standalone" android:value="true"/>
+            
+    <property android:name="com.google.wear.watchface.format.version" android:value="1"/>
+        
+  </application>
+  
+</manifest>

@@ -1,6 +1,6 @@
 # Kerr Orbit · five-by-five model grid
 
-These data support the proposed automatic settings for Kerr Orbit Lab. The archive contains 25 disk renders, 25 RELXILL spectra, five XILLVER comparison spectra and the code to regenerate them. It contains no installable watch face.
+These data support the automatic settings for Kerr Orbit. This folder contains 25 disk renders, 25 RELXILL spectra, five XILLVER comparison spectra and the code to regenerate them. The Wear OS app bundle is in the separate Bundle folder.
 
 ## Selection on the watch
 

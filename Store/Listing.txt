@@ -1,0 +1,28 @@
+Google Play listing draft for English (United States)
+
+Title
+Kerr Orbit
+
+Short description
+Explore a black hole and its X-ray spectrum on your Wear OS watch.
+
+Full description
+See a black hole from a different angle as your day unfolds. Kerr Orbit pairs a ray-traced accretion disk with an X-ray spectrum calculated for the same viewing angle and black hole spin.
+
+Tap the center to move between the disk and its spectrum. Tap the switch near the bottom to compare the broad features of RELXILL with an XILLVER spectrum at the same inclination. Look for the iron K feature near 6–7 keV and the broad Compton hump at higher energies.
+
+Let the inclination rise from 30° to 75° over the day. Let spin fall through five levels as your battery runs down, then rise as you charge. You can also fix either setting or both. Choose a viewing angle of 30°, 60° or 75° and a spin of 0 or 0.998.
+
+Long-press the face and choose Customize to change these settings, hide the parameter readout or cycle through all three views with a single tap.
+
+The watch face shows local time, a date on the disk view, an orbiting seconds marker and a dim always-on display. The clock follows the 12- or 24-hour setting on your device.
+
+For Wear OS 4 and newer. All 25 disk views, 25 RELXILL spectra and five XILLVER spectra are computed in advance. The images are artistic renderings of model calculations. The spectra are normalized at 3 keV to compare their shapes. Time and charge select the views for illustration. They do not measure a physical black hole.
+
+Works offline. No ads, account, phone companion app or personal data collection.
+
+First release notes
+Use local time and battery charge to explore 25 black hole views. Compare the corresponding RELXILL and XILLVER spectra, or choose a fixed spin and inclination.
+
+Listing setup notes for the publisher
+Choose App and Wear OS only. Use the watch face category and relevant digital and science or space tags offered by the console. Check these draft claims with a device before publishing. Keep the description consistent with the final tested controls. Set an app support email that you can make public. The images in Wear are renders from the packaged assets. Compare them with a real watch and replace any mismatches with unframed captures. Use at least two different configurations.
