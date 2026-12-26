@@ -1,39 +1,31 @@
-# Kerr Motion · 4.0-test3
+# Kerr Orbit for Wear OS
 
-This Wear OS prototype uses its own application ID, org.kerrorbit.motionlab. It can coexist with Kerr Orbit 3.0.1. It does not replace the Play build, send telemetry, request permissions or include an executable. Keep the installed production face as a fallback.
+[Try the watch](https://jajgarcia.github.io/kerr-orbit/watch/) · [Interactive prototype](https://jajgarcia.github.io/kerr-orbit/watch/classic/) · [First preview](https://jajgarcia.github.io/kerr-orbit/watch/original/) · [Astrophysics lab](https://jajgarcia.github.io/kerr-orbit/)
 
-## Switching views
+Kerr Orbit pairs a black hole image with its X-ray reflection spectrum. Tap the center to change views. The lower switch compares RELXILL and XILLVER. In automatic mode the time of day selects inclination and the battery level selects spin.
 
-Test 3 updates the earlier Kerr Motion prototypes in place with version code 40003 and the same certificate. The Customize panel now says **Gas motion · Test 3**. The disk player starts on visibility only. Tapping changes a static overlay, with a separate mask for the model selector in the two-view mode. Continuous playback can keep running behind the spectrum while the watch is awake. Power consumption and Samsung renderer behavior need device testing.
+The latest checkout is **Kerr Motion 4.0 Test 3**, the animated experimental face. [Kerr Orbit 3.0.1](https://github.com/jajgarcia/kerr-orbit-watch/tree/528c75c8c9b326d9795325492e4010071351cb9a) is the separate Google Play test build. The two packages can coexist. See the [motion notes](MOTION.md) for build instructions, [science notes](Science/README.md) for the model and [preview guide](Preview/README.md) for local browser testing.
 
-## Short watch test
+## Version history
 
-1. Start with a responsive watch and a built-in Samsung face. In My Files, extract the watch ZIP. From Wear Installer 2 on the phone, select the extracted APK under Custom APK and install it on the watch.
-2. Open Kerr Motion in Customize. Set **Gas motion · Test 3** to **Off** and save. With three-view cycling disabled, tap the center once and leave the spectrum on screen for a couple of seconds. Tap again to return. If you see a blackout, a time-only display while awake or severe lag, switch to a built-in face from Galaxy Wearable and stop.
-3. If the first test was smooth, try **Continuous while active** for one round trip. Check that the disk moves on return. Switch back to **On wake · 3 seconds** or **Off** for normal use.
-4. The lower switch selects RELXILL or XILLVER. Optional three-view cycling steps through the disk and both spectra with center taps.
+These commits import saved snapshots in development order. Their Git dates record the import. Choose any row to browse that version of the project.
 
-The offline simulation in Source/return_check.py checks layer coverage at two animation frames for each geometry. It cannot test the Samsung renderer, touch handling or battery life. See Tests/replay.txt.
+| Snapshot | What changed |
+| --- | --- |
+| [First mock-up](https://github.com/jajgarcia/kerr-orbit-watch/tree/8440ed56007b5fd19f9f460fdf98b3fa56562370) | Self-contained browser preview of the disk, spectrum and always-on face. |
+| [1.0](https://github.com/jajgarcia/kerr-orbit-watch/tree/3100946aec4bf2ff0b90d5fba8f8ea8fac0ce1de) | Original watch app with a tap to switch between the disk and spectrum. |
+| [1.1](https://github.com/jajgarcia/kerr-orbit-watch/tree/d0bbc87a5d28c40dcde044cdd127221a0b6d8a01) | Global date toggle, initially off. |
+| [1.2](https://github.com/jajgarcia/kerr-orbit-watch/tree/8cbba5daac96b9e88a8b7cb6ce93f5e0c1d7e225) | Keep the date on the disk. Simplify the spectrum and retain its energy axis. |
+| [Lab 2.0](https://github.com/jajgarcia/kerr-orbit-watch/tree/84a58e74d698c077d228d82382dc537b185c2aae) | Explore three inclinations and two spins with paired spectra. |
+| [5 × 5 grid](https://github.com/jajgarcia/kerr-orbit-watch/tree/5cfb830d6bfc143bab01a2d01ca975ad06ce6755) | Model data for the automatic settings. This intermediate snapshot retains the 2.0 watch source. |
+| [3.0.0](https://github.com/jajgarcia/kerr-orbit-watch/tree/8cdb787c2d7f6e536b62b2adb42a66a4de2f8d4e) | Google Play build with time, battery, model selection and tap modes. |
+| [3.0.1](https://github.com/jajgarcia/kerr-orbit-watch/tree/528c75c8c9b326d9795325492e4010071351cb9a) | Restore option icons and parameter visibility controls. |
+| [4.0 Test 1](https://github.com/jajgarcia/kerr-orbit-watch/tree/2ed4904f77977c1d0701eda4ff2e5121fc8d3b9d) | Add an animated accretion disk. Continuous playback could stop after a round trip to the spectrum. |
+| [4.0 Test 2](https://github.com/jajgarcia/kerr-orbit-watch/tree/6b599833edd17bacd3010815d4f4f9b03c9dbd37) | Try a tap-triggered restart. A blackout and a time-only screen were reported during testing. |
+| [4.0 Test 3](https://github.com/jajgarcia/kerr-orbit-watch/tree/9cc080a57535e14066653392e576303e8c183579) | Move spectrum selection to an independent static overlay. Initial watch feedback was positive. Longer tests are ongoing. |
 
-## Implementation
+## Build and test
 
-The source includes the display assets, renderer, existing spectra and tests. Gas patterns are advected in the original Kerr disk coordinates with a display angular rate of 8/(r^1.5 + a*) per second. Two time offsets blend smoothly to close a 1.5-second loop. A fixed thin-disk transfer map and stationary glow preserve the shadow and beaming pattern. This illustrates differential motion. There is no physical clock calibration, time-dependent illumination or changing spectral model. The 18 frames at 12 fps have a 216 × 120 pixel canvas with a transparent date strip. Two passes target three seconds, then the face requests the 438 × 243 still. The active and ambient memory numbers are validator estimates. Tests do not measure watch battery use or substitute for a physical watch. See Tests for the actual output.
+The watch definition lives in [Source](Source). Android package names and version codes are in each snapshot’s manifest. The Watch Face Format resources include ready-to-use disk and spectrum assets. [Tests](Tests) holds the archived checks. The preview is a browser simulation. Its timing and power use do not establish watch performance.
 
-## Rebuild
-
-Run from this directory on a machine with Android Build Tools 36, an API 36 platform, Java 21, Python 3 and Pillow with WebP support. Set BUILD_TOOLS, ANDROID_JAR and optionally WFF_VALIDATOR to absolute paths. Run `bash Source/apk.sh`. Use Android apksigner with your own test key. Signing keys are excluded. A rebuild signed with a different key requires removing only the earlier Kerr Motion prototype before installing it. To check the result use `python3 Source/check.py path-to.apk` and `python3 Source/return_check.py path-to.apk` and `java -jar memory-footprint.jar --watch-face path-to.apk`.
-
-For optional motion regeneration on Linux with libpng and OpenMP, the commands below recreate the intermediate ray cache and animation frames. About 1.5 GB of temporary space is needed. The static chart layers and controls are already included. No XSPEC session or website is required.
-
-```sh
-mkdir -p build/rays build/frames
-g++ -std=c++17 -O3 -fopenmp Science/source/trace.cpp -o build/trace
-g++ -std=c++17 -O3 -fopenmp Science/source/flow.cpp -lpng -o build/flow
-build/trace build/rays 4
-build/flow build/rays build/frames
-python3 Source/encode.py build/frames
-python3 Source/simulate.py
-bash Source/apk.sh
-```
-
-Source/simulate.py with a positional argument writes raw 438 × 438 RGB video at 12 fps to stdout. It illustrates three configurations using the delivered animation frames and simulated time. It is not a device recording. Science/README.md covers the original Kerr Orbit base grid.
+The archived readmes describe the original distribution kits. Compiled APKs, app bundles, signing credentials and standalone 2.0 preview images are excluded from this source history. [Archive checksums](ARCHIVES.sha256) identify the original inputs. Keep signing keys outside Git.

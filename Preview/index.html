@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kerr Orbit · Watch face preview</title>
+<meta name="description" content="Try Kerr Motion on a virtual watch. Explore a rotating black hole disk, RELXILL and XILLVER spectra, and automatic time and battery controls.">
+<link rel="preload" href="assets/spacebold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="../"><svg viewBox="0 0 44 34" width="42" height="32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-13 22 17)"><circle cx="22" cy="17" r="11"/><ellipse cx="22" cy="19" rx="21" ry="2.5"/><path d="M3 19Q8 19 10 13 A13 13 0 0 1 34 13Q36 19 41 19"/></g></svg>Kerr Orbit</a><a href="../">Open the lab</a></header>
+<main>
+<section id="stage" aria-label="Interactive watch">
+<div class="housing">
+<div class="case"><div id="dial" class="dial">
+<div id="content">
+<img id="still" alt=""><img id="motion" hidden alt=""><div id="date"></div>
+<div id="overlay"><img id="chart" alt=""></div>
+<img id="legend" hidden alt="">
+</div>
+<img id="ring" alt="" src="assets/indices.png"><div id="time"></div><div id="seconds"></div>
+<button id="tap" aria-label="Show spectrum"></button>
+<button id="model" aria-label="Toggle relativistic effects"></button>
+</div></div>
+</div>
+<p id="hint" aria-live="polite">Tap the disk to see its spectrum.</p>
+<div class="segments" id="views" role="group" aria-label="Watch display">
+<button data-value="disk">Disk</button><button data-value="spectrum">Spectrum</button><button data-value="ambient">Always-on</button></div>
+</section>
+<section class="panel" aria-label="Watch controls">
+<div class="heading"><div><div class="eyebrow">WATCH FACE PREVIEW</div><h1>Kerr Motion</h1></div><button id="reset">Reset</button></div>
+<div class="row"><div>Inclination</div><output id="angle"></output></div>
+<div class="segments" id="inc" role="group" aria-label="Inclination">
+<button data-value="auto">Time</button><button data-value="30">30°</button><button data-value="60">60°</button><button data-value="75">75°</button></div>
+<div class="row">Spin <output id="spinval"></output></div>
+<div class="segments" id="spin" role="group" aria-label="Spin">
+<button data-value="auto">Battery</button><button data-value="0">0</button><button data-value="998">0.998</button></div>
+<div class="row">Gas motion<button id="replay">Wake</button></div>
+<div class="segments" id="gas" role="group" aria-label="Gas motion">
+<button data-value="off">Off</button><button data-value="wake">On wake</button><button data-value="loop">Continuous</button></div>
+<div class="switches">
+<label>Relativistic spectrum<input id="rel" type="checkbox" role="switch" checked></label>
+<label>Show parameters<input id="params" type="checkbox" role="switch" checked></label>
+<label>Tap to cycle all three views<input id="cycle" type="checkbox" role="switch"></label>
+</div>
+<div class="row sim">Simulated inputs<button id="now">Use local time</button></div>
+<label class="slider">Time<input id="hour" type="range" min="0" max="1439" value="1088"><output id="clock"></output></label>
+<label class="slider">Battery<input id="charge" type="range" min="0" max="100" value="85"><output id="percent"></output></label>
+</section>
+</main>
+<footer>
+<details><summary>How to test the face</summary>
+<p>Tap the center of the watch to switch between the disk and its X-ray spectrum. Tap the model name near the bottom to switch between relativistic RELXILL and local XILLVER reflection. Three-view cycling changes the center tap sequence to disk → RELXILL → XILLVER → disk.</p>
+<p>With Time selected, inclination steps from 30° to 40°, 50°, 60° and 75° at 09:00, 12:00, 15:00 and 18:00. Battery selects spins of 0, 0.250, 0.500, 0.750 and 0.998 in 20% bands. Move either slider to try an automatic setting. The battery is simulated.</p>
+<p>On wake plays for three seconds. Continuous repeats while active. Always-on shows the dimmed clock and date. This browser simulation uses Kerr Motion 4.0 Test 3 artwork and illustrative gas motion. It cannot measure battery use or reproduce the Wear OS rendering engine.</p></details>
+<nav aria-label="Earlier previews"><a href="classic/">Interactive prototype</a><a href="original/">Original face</a></nav>
+</footer>
+<script src="watch.js"></script>
+</body></html>
