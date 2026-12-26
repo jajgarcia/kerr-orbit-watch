@@ -1,46 +1,320 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <WatchFace width="438" height="438">
-    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
-    <Metadata key="PREVIEW_TIME" value="10:08:09"/>
+    <Metadata key="CLOCK_TYPE" value="DIGITAL" />
+    <Metadata key="PREVIEW_TIME" value="10:08:09" />
+    <UserConfigurations>
+        <ListConfiguration id="inclination" displayName="inclination" screenReaderText="inclination" defaultValue="2">
+            <ListOption id="0" displayName="incl_30" screenReaderText="incl_30" />
+            <ListOption id="1" displayName="incl_60" screenReaderText="incl_60" />
+            <ListOption id="2" displayName="incl_75" screenReaderText="incl_75" />
+        </ListConfiguration>
+        <ListConfiguration id="spin" displayName="spin" screenReaderText="spin" defaultValue="1">
+            <ListOption id="0" displayName="spin_zero" screenReaderText="spin_zero" />
+            <ListOption id="1" displayName="spin_high" screenReaderText="spin_high" />
+        </ListConfiguration>
+        <BooleanConfiguration id="show_parameters" displayName="show_parameters" screenReaderText="show_parameters" defaultValue="TRUE" />
+    </UserConfigurations>
     <Scene backgroundColor="#000000">
-        <!-- The original black hole, night view and live date sit under the tap layer. -->
-        <PartImage name="Black hole" x="0" y="0" width="438" height="438">
-            <Variant mode="AMBIENT" target="alpha" value="0"/>
-            <Image resource="horizon"/>
-        </PartImage>
         <PartImage name="Ambient orbit" x="0" y="0" width="438" height="438" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="255"/>
-            <Image resource="ambient"/>
+            <Variant mode="AMBIENT" target="alpha" value="255" />
+            <Image resource="ambient" />
         </PartImage>
-        <PartText name="Date" x="26" y="316" width="386" height="46">
-            <Variant mode="AMBIENT" target="alpha" value="145"/>
-            <Text align="CENTER" maxLines="1">
-                <Font family="spacebold" size="25" color="#F1E6D6"><Upper><Template>%s  %s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY_Z]"/><Parameter expression="[MONTH_S]"/></Template></Upper></Font>
-            </Text>
-        </PartText>
-        <!-- Only one tap target. The clear dial reveals the date. The opaque plot covers it.
-             The clock and seconds marker sit above either image. -->
-        <PartImage name="Observation" x="0" y="0" width="438" height="438">
-            <Variant mode="AMBIENT" target="alpha" value="0"/>
-            <ScreenReader stringId="switch_view"/>
-            <Images change="TAP">
-                <Image resource="indices"/>
-                <Image resource="spectrum"/>
-            </Images>
-        </PartImage>
+        <ListConfiguration id="inclination">
+            <ListOption id="0">
+                <Group name="Inclination 30" x="0" y="0" width="438" height="438">
+                    <ListConfiguration id="spin">
+                        <ListOption id="0">
+                            <Group name="a0_i30" x="0" y="0" width="438" height="438">
+                                <PartImage name="Black hole" x="0" y="0" width="438" height="438">
+                                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                                    <Image resource="disk_a0_i30" />
+                                </PartImage>
+                                <PartText name="Date" x="26" y="316" width="386" height="46">
+                                    <Variant mode="AMBIENT" target="alpha" value="145" />
+                                    <Text align="CENTER" maxLines="1">
+                                        <Font family="spacebold" size="25" color="#F1E6D6">
+                                            <Upper>
+                                                <Template>%s  %s %s<Parameter expression="[DAY_OF_WEEK_S]" />
+                                                    <Parameter expression="[DAY_Z]" />
+                                                    <Parameter expression="[MONTH_S]" />
+                                                </Template>
+                                            </Upper>
+                                        </Font>
+                                    </Text>
+                                </PartText>
+                                <BooleanConfiguration id="show_parameters">
+                                    <BooleanOption id="TRUE">
+                                        <PartImage name="Observation" x="0" y="0" width="438" height="438">
+                                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                                            <ScreenReader stringId="switch_view" />
+                                            <Images change="TAP">
+                                                <Image resource="indices" />
+                                                <Image resource="chart_a0_i30" />
+                                            </Images>
+                                        </PartImage>
+                                    </BooleanOption>
+                                    <BooleanOption id="FALSE">
+                                        <PartImage name="Observation" x="0" y="0" width="438" height="438">
+                                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                                            <ScreenReader stringId="switch_view" />
+                                            <Images change="TAP">
+                                                <Image resource="indices" />
+                                                <Image resource="plain_a0_i30" />
+                                            </Images>
+                                        </PartImage>
+                                    </BooleanOption>
+                                </BooleanConfiguration>
+                            </Group>
+                        </ListOption>
+                        <ListOption id="1">
+                            <Group name="a998_i30" x="0" y="0" width="438" height="438">
+                                <PartImage name="Black hole" x="0" y="0" width="438" height="438">
+                                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                                    <Image resource="disk_a998_i30" />
+                                </PartImage>
+                                <PartText name="Date" x="26" y="316" width="386" height="46">
+                                    <Variant mode="AMBIENT" target="alpha" value="145" />
+                                    <Text align="CENTER" maxLines="1">
+                                        <Font family="spacebold" size="25" color="#F1E6D6">
+                                            <Upper>
+                                                <Template>%s  %s %s<Parameter expression="[DAY_OF_WEEK_S]" />
+                                                    <Parameter expression="[DAY_Z]" />
+                                                    <Parameter expression="[MONTH_S]" />
+                                                </Template>
+                                            </Upper>
+                                        </Font>
+                                    </Text>
+                                </PartText>
+                                <BooleanConfiguration id="show_parameters">
+                                    <BooleanOption id="TRUE">
+                                        <PartImage name="Observation" x="0" y="0" width="438" height="438">
+                                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                                            <ScreenReader stringId="switch_view" />
+                                            <Images change="TAP">
+                                                <Image resource="indices" />
+                                                <Image resource="chart_a998_i30" />
+                                            </Images>
+                                        </PartImage>
+                                    </BooleanOption>
+                                    <BooleanOption id="FALSE">
+                                        <PartImage name="Observation" x="0" y="0" width="438" height="438">
+                                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                                            <ScreenReader stringId="switch_view" />
+                                            <Images change="TAP">
+                                                <Image resource="indices" />
+                                                <Image resource="plain_a998_i30" />
+                                            </Images>
+                                        </PartImage>
+                                    </BooleanOption>
+                                </BooleanConfiguration>
+                            </Group>
+                        </ListOption>
+                    </ListConfiguration>
+                </Group>
+            </ListOption>
+            <ListOption id="1">
+                <Group name="Inclination 60" x="0" y="0" width="438" height="438">
+                    <ListConfiguration id="spin">
+                        <ListOption id="0">
+                            <Group name="a0_i60" x="0" y="0" width="438" height="438">
+                                <PartImage name="Black hole" x="0" y="0" width="438" height="438">
+                                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                                    <Image resource="disk_a0_i60" />
+                                </PartImage>
+                                <PartText name="Date" x="26" y="316" width="386" height="46">
+                                    <Variant mode="AMBIENT" target="alpha" value="145" />
+                                    <Text align="CENTER" maxLines="1">
+                                        <Font family="spacebold" size="25" color="#F1E6D6">
+                                            <Upper>
+                                                <Template>%s  %s %s<Parameter expression="[DAY_OF_WEEK_S]" />
+                                                    <Parameter expression="[DAY_Z]" />
+                                                    <Parameter expression="[MONTH_S]" />
+                                                </Template>
+                                            </Upper>
+                                        </Font>
+                                    </Text>
+                                </PartText>
+                                <BooleanConfiguration id="show_parameters">
+                                    <BooleanOption id="TRUE">
+                                        <PartImage name="Observation" x="0" y="0" width="438" height="438">
+                                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                                            <ScreenReader stringId="switch_view" />
+                                            <Images change="TAP">
+                                                <Image resource="indices" />
+                                                <Image resource="chart_a0_i60" />
+                                            </Images>
+                                        </PartImage>
+                                    </BooleanOption>
+                                    <BooleanOption id="FALSE">
+                                        <PartImage name="Observation" x="0" y="0" width="438" height="438">
+                                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                                            <ScreenReader stringId="switch_view" />
+                                            <Images change="TAP">
+                                                <Image resource="indices" />
+                                                <Image resource="plain_a0_i60" />
+                                            </Images>
+                                        </PartImage>
+                                    </BooleanOption>
+                                </BooleanConfiguration>
+                            </Group>
+                        </ListOption>
+                        <ListOption id="1">
+                            <Group name="a998_i60" x="0" y="0" width="438" height="438">
+                                <PartImage name="Black hole" x="0" y="0" width="438" height="438">
+                                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                                    <Image resource="disk_a998_i60" />
+                                </PartImage>
+                                <PartText name="Date" x="26" y="316" width="386" height="46">
+                                    <Variant mode="AMBIENT" target="alpha" value="145" />
+                                    <Text align="CENTER" maxLines="1">
+                                        <Font family="spacebold" size="25" color="#F1E6D6">
+                                            <Upper>
+                                                <Template>%s  %s %s<Parameter expression="[DAY_OF_WEEK_S]" />
+                                                    <Parameter expression="[DAY_Z]" />
+                                                    <Parameter expression="[MONTH_S]" />
+                                                </Template>
+                                            </Upper>
+                                        </Font>
+                                    </Text>
+                                </PartText>
+                                <BooleanConfiguration id="show_parameters">
+                                    <BooleanOption id="TRUE">
+                                        <PartImage name="Observation" x="0" y="0" width="438" height="438">
+                                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                                            <ScreenReader stringId="switch_view" />
+                                            <Images change="TAP">
+                                                <Image resource="indices" />
+                                                <Image resource="chart_a998_i60" />
+                                            </Images>
+                                        </PartImage>
+                                    </BooleanOption>
+                                    <BooleanOption id="FALSE">
+                                        <PartImage name="Observation" x="0" y="0" width="438" height="438">
+                                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                                            <ScreenReader stringId="switch_view" />
+                                            <Images change="TAP">
+                                                <Image resource="indices" />
+                                                <Image resource="plain_a998_i60" />
+                                            </Images>
+                                        </PartImage>
+                                    </BooleanOption>
+                                </BooleanConfiguration>
+                            </Group>
+                        </ListOption>
+                    </ListConfiguration>
+                </Group>
+            </ListOption>
+            <ListOption id="2">
+                <Group name="Inclination 75" x="0" y="0" width="438" height="438">
+                    <ListConfiguration id="spin">
+                        <ListOption id="0">
+                            <Group name="a0_i75" x="0" y="0" width="438" height="438">
+                                <PartImage name="Black hole" x="0" y="0" width="438" height="438">
+                                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                                    <Image resource="disk_a0_i75" />
+                                </PartImage>
+                                <PartText name="Date" x="26" y="316" width="386" height="46">
+                                    <Variant mode="AMBIENT" target="alpha" value="145" />
+                                    <Text align="CENTER" maxLines="1">
+                                        <Font family="spacebold" size="25" color="#F1E6D6">
+                                            <Upper>
+                                                <Template>%s  %s %s<Parameter expression="[DAY_OF_WEEK_S]" />
+                                                    <Parameter expression="[DAY_Z]" />
+                                                    <Parameter expression="[MONTH_S]" />
+                                                </Template>
+                                            </Upper>
+                                        </Font>
+                                    </Text>
+                                </PartText>
+                                <BooleanConfiguration id="show_parameters">
+                                    <BooleanOption id="TRUE">
+                                        <PartImage name="Observation" x="0" y="0" width="438" height="438">
+                                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                                            <ScreenReader stringId="switch_view" />
+                                            <Images change="TAP">
+                                                <Image resource="indices" />
+                                                <Image resource="chart_a0_i75" />
+                                            </Images>
+                                        </PartImage>
+                                    </BooleanOption>
+                                    <BooleanOption id="FALSE">
+                                        <PartImage name="Observation" x="0" y="0" width="438" height="438">
+                                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                                            <ScreenReader stringId="switch_view" />
+                                            <Images change="TAP">
+                                                <Image resource="indices" />
+                                                <Image resource="plain_a0_i75" />
+                                            </Images>
+                                        </PartImage>
+                                    </BooleanOption>
+                                </BooleanConfiguration>
+                            </Group>
+                        </ListOption>
+                        <ListOption id="1">
+                            <Group name="a998_i75" x="0" y="0" width="438" height="438">
+                                <PartImage name="Black hole" x="0" y="0" width="438" height="438">
+                                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                                    <Image resource="disk_a998_i75" />
+                                </PartImage>
+                                <PartText name="Date" x="26" y="316" width="386" height="46">
+                                    <Variant mode="AMBIENT" target="alpha" value="145" />
+                                    <Text align="CENTER" maxLines="1">
+                                        <Font family="spacebold" size="25" color="#F1E6D6">
+                                            <Upper>
+                                                <Template>%s  %s %s<Parameter expression="[DAY_OF_WEEK_S]" />
+                                                    <Parameter expression="[DAY_Z]" />
+                                                    <Parameter expression="[MONTH_S]" />
+                                                </Template>
+                                            </Upper>
+                                        </Font>
+                                    </Text>
+                                </PartText>
+                                <BooleanConfiguration id="show_parameters">
+                                    <BooleanOption id="TRUE">
+                                        <PartImage name="Observation" x="0" y="0" width="438" height="438">
+                                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                                            <ScreenReader stringId="switch_view" />
+                                            <Images change="TAP">
+                                                <Image resource="indices" />
+                                                <Image resource="chart_a998_i75" />
+                                            </Images>
+                                        </PartImage>
+                                    </BooleanOption>
+                                    <BooleanOption id="FALSE">
+                                        <PartImage name="Observation" x="0" y="0" width="438" height="438">
+                                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                                            <ScreenReader stringId="switch_view" />
+                                            <Images change="TAP">
+                                                <Image resource="indices" />
+                                                <Image resource="plain_a998_i75" />
+                                            </Images>
+                                        </PartImage>
+                                    </BooleanOption>
+                                </BooleanConfiguration>
+                            </Group>
+                        </ListOption>
+                    </ListConfiguration>
+                </Group>
+            </ListOption>
+        </ListConfiguration>
         <DigitalClock x="0" y="25" width="438" height="108">
-            <Variant mode="AMBIENT" target="alpha" value="149"/>
-            <TimeText x="0" y="0" width="438" height="108" format="hh:mm"
-                      hourFormat="SYNC_TO_DEVICE" align="CENTER">
-                <Font family="spacebold" size="74" color="#FFF6E7"/>
+            <Variant mode="AMBIENT" target="alpha" value="149" />
+            <TimeText x="0" y="0" width="438" height="108" format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER">
+                <Font family="spacebold" size="74" color="#FFF6E7" />
             </TimeText>
         </DigitalClock>
         <PartDraw name="Orbital seconds" x="0" y="0" width="438" height="438" pivotX="0.5" pivotY="0.5">
-            <Variant mode="AMBIENT" target="alpha" value="0"/>
-            <Transform target="angle" value="[SECOND] * 6"/>
-            <Ellipse x="212" y="4" width="14" height="14"><Fill color="#160B04"/></Ellipse>
-            <Ellipse x="213.5" y="5.5" width="11" height="11"><Fill color="#FFA638"/></Ellipse>
-            <Ellipse x="216" y="8" width="6" height="6"><Fill color="#FFF0BC"/></Ellipse>
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Transform target="angle" value="[SECOND] * 6" />
+            <Ellipse x="212" y="4" width="14" height="14">
+                <Fill color="#160B04" />
+            </Ellipse>
+            <Ellipse x="213.5" y="5.5" width="11" height="11">
+                <Fill color="#FFA638" />
+            </Ellipse>
+            <Ellipse x="216" y="8" width="6" height="6">
+                <Fill color="#FFF0BC" />
+            </Ellipse>
         </PartDraw>
     </Scene>
 </WatchFace>

@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="watch_face_name">Kerr Orbit</string>
-    <string name="switch_view">Switch between the black hole and the RELXILL X-ray spectrum</string>
+    <string name="watch_face_name">Kerr Orbit Lab</string>
+    <string name="switch_view">Switch between the black hole and its RELXILL spectrum</string>
+    <string name="inclination">Inclination</string>
+    <string name="incl_30">30°</string>
+    <string name="incl_60">60°</string>
+    <string name="incl_75">75°</string>
+    <string name="spin">Spin</string>
+    <string name="spin_zero">Zero · 0</string>
+    <string name="spin_high">High · 0.998</string>
+    <string name="show_parameters">Show parameters on spectrum</string>
 </resources>
