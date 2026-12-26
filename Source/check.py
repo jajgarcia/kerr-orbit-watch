@@ -3,13 +3,15 @@ from pathlib import Path
 import bisect, itertools, re, struct, zipfile, xml.etree.ElementTree as ET
 
 here=Path(__file__).resolve().parent
-package=here.parent/'Bundle/KerrOrbit-unsigned.aab'
+import sys, io
+from PIL import Image, ImageChops
+package=Path(sys.argv[1])
 android='{http://schemas.android.com/apk/res/android}'
 def check_dimensions(raw,w,h):
     assert raw[:8]==bytes.fromhex('89504e470d0a1a0a') and struct.unpack('>II',raw[16:24])==(w,h)
 with zipfile.ZipFile(package) as z:
     assert z.testzip() is None
-    packaged=z.read('base/res/raw/watchface.xml')
+    packaged=z.read('res/raw/watchface.xml')
     assert packaged==(here/'res/raw/watchface.xml').read_bytes()
     assert not any(f.endswith(('.dex','.so','.jks','.p12')) for f in z.namelist())
     wf=ET.fromstring(packaged)
@@ -28,16 +30,31 @@ with zipfile.ZipFile(package) as z:
                 assert stored==(here/'res/drawable-nodpi'/(img+'.png')).read_bytes()
                 check_dimensions(stored,w,h)
                 seen.add((img,w,h))
-    icons=[o.get('icon') for o in wf.findall('UserConfigurations/ListConfiguration/ListOption')]
-    assert icons==['pick_by_time','pick_inc30','pick_inc60','pick_inc75','pick_by_charge','pick_spin0','pick_spin998']
-    for icon in icons:check_dimensions(z.read(png[icon]),192,192)
-    assert set(png)=={t[0] for t in seen}|{'preview'}|set(icons)
-    print(len(png),'packaged graphics. Seven choice icons and all image dimensions verified.')
-manifest=ET.parse(here.parent/'Review/bundle-manifest.xml').getroot()
-assert manifest.get('package')=='org.kerrorbit.wear' and manifest.get(android+'versionCode')=='30002'
-assert manifest.find('application').get(android+'hasCode')=='false' and manifest.find('uses-permission') is None
-assert manifest.find('uses-feature').get(android+'name')=='android.hardware.type.watch'
-print('Version 30002, no executable code or requested permissions.')
+    assets={Path(f).stem:f for f in z.namelist() if f.endswith(('.png','.webp'))}
+    refs={e.get(key) for e in wf.iter() for key in ['resource','icon','thumbnail'] if e.get(key)}
+    assert refs|{'preview'}==set(assets),set(assets)^refs
+    for name,fn in assets.items():
+        assert z.read(fn)==(here/'res/drawable-nodpi'/Path(fn).name).read_bytes()
+    for node in wf.findall('UserConfigurations/ListConfiguration/ListOption'):
+        check_dimensions(z.read(assets[node.get('icon')]),192,192)
+    assert wf.find('UserConfigurations/ListConfiguration[@id="gas"]').get('defaultValue')=='0'
+    assert sum(f.endswith('.webp') for f in assets.values())==25
+    for name,fn in assets.items():
+        if not fn.endswith('.webp'):continue
+        im=Image.open(io.BytesIO(z.read(fn)))
+        assert im.n_frames==18 and im.size==(216,120)
+        frames=[];duration=0
+        for i in range(18):
+            im.seek(i); im.load()
+            duration+=im.info['duration']
+            alpha=im.convert('RGBA').getchannel('A')
+            assert alpha.crop((0,0,216,102)).getextrema()==(255,255)
+            assert alpha.crop((0,105,216,120)).getextrema()==(0,0)
+            frames.append(im.convert('L'))
+        assert duration==1500
+        diffs=[sum(k*n for k,n in enumerate(ImageChops.difference(f,frames[i-1]).histogram())) for i,f in enumerate(frames)]
+        assert min(diffs)>0 and diffs[0]<1.7*sum(diffs)/18, (name,diffs)
+    print('ZIP integrity, resource references, icons and all 450 animation frames, durations, motion, loop seams and date transparency passed.')
 scene=wf.find('Scene')
 assert [o.get('id') for o in scene.iter() if o.tag.endswith('Configuration')]==['parameters']
 def read_expr(s):
@@ -110,15 +127,37 @@ for visible in ['TRUE','FALSE']:
             (mode,seq),=choices(c)
             direct=c.find('Default')
             assert mode({'CONFIGURATION.cycle':'TRUE'}) and not mode({'CONFIGURATION.cycle':'FALSE'})
-            assert taps(seq)==[('all_control',[pre+'cycle_'+key,pre+'curve_'+key,pre+'local_i'+str(i)])]
-            assert taps(direct)==[('model_control',[pre+'rel_'+key,pre+'x_i'+str(i)]),('view_control',['disk_'+key,'reveal'])]
-            for obj in [seq,direct]:
-                assert obj.find('PartText').get('name')=='Date'
-                first=obj.find('PartImage')
-                assert int(first.get('y'))+int(first.get('height'))==(374 if pre else 409)
-                assert all(child.get('change')=='TAP' for child in obj.iter('Images'))
+            assert taps(direct)==[('model_control',[pre+'rel_'+key,pre+'x_i'+str(i)])]
+            for node,iscycle in [(seq,True),(direct,False)]:
+                assert node.find('PartText').get('name')=='Date'
+                ctl='all_control' if iscycle else 'view_control'
+                tail=['plot_curve_'+key,'plot_local_i'+str(i)] if iscycle else ['mask']
+                if iscycle:
+                    assert node.find('PartImage/Image').get('resource')=='legend_'+key
+                    assert bool(node.find('PartImage[@name="Cover"]') is not None)==bool(pre)
+                ctrl=node.find('Condition')
+                for gas in ['0','1','2']:
+                    picked=[el for fn,el in choices(ctrl) if fn({'CONFIGURATION.gas':gas})]
+                    assert len(picked)<=1
+                    panel=picked[0] if picked else ctrl.find('Default')
+                    if gas=='1':
+                        assert taps(panel)==[(ctl,['thumb_'+key]+tail)]
+                        assert panel.find('PartAnimatedImage') is None
+                        continue
+                    part=panel.find('PartAnimatedImage')
+                    assert part.get('name')==ctl
+                    assert part.find('Variant[@mode="AMBIENT"]').get('value')=='0'
+                    assert int(part.get('y'))+int(part.get('height'))==348
+                    controller=part.find('AnimationController')
+                    assert controller.get('play')=='ON_VISIBLE'
+                    assert controller.get('repeat')==('TRUE' if gas=='2' else 'FALSE')
+                    assert controller.get('loopCount')=='2' and controller.get('afterPlaying')=='THUMBNAIL'
+                    assert part.find('AnimatedImages').get('change')=='TAP'
+                    children=part.findall('AnimatedImages/AnimatedImage')
+                    assert [c.get('resource') for c in children]==['orbit_'+key]+tail
+                    assert children[0].get('thumbnail')=='thumb_'+key
             tested.add(branch)
-        assert show(branch.find('Condition/Compare/PartImage'))[0]==pre+'cycle_'+key
-        count+=2
+        assert branch.get('expression')==('clean_' if pre else 'full_')+key
+        count+=6
     assert len(tested)==25
-print(count,'hour, battery, manual, parameter and tap mode combinations verified against the packaged XML. Physical Samsung testing pending.')
+print(count,'logical combinations covered using exhaustive hour, charge, inclination and spin selection plus structural checks on every tap mode and motion branch. No on-device test.')

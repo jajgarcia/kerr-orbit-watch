@@ -91,4 +91,5 @@ int main(int argc,char**argv){
         }
         save(string(argv[3])+"/disk_"+name+".png",result,n);
     }
+    return 0;
 }

@@ -1,5 +1,0 @@
-{
-  "totalBytes": 103571900,
-  "maxActiveBytes": 62831560,
-  "maxAmbientBytes": 896516
-}

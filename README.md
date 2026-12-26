@@ -1,9 +1,34 @@
-# Kerr Orbit 3.0.1 · 30002
+# Kerr Motion · 4.0-test1
 
-This is a source snapshot for the Wear OS closed test. The Mac signing kit contains the unsigned bundle. No signing key is included. Hardware verification is pending.
+This Wear OS prototype uses its own application ID, org.kerrorbit.motionlab. It can coexist with Kerr Orbit 3.0.1. It does not replace the Play build, send telemetry, request permissions or include an executable. Keep the installed production face as a fallback.
 
-The seven list choices have explicit icons. A single top-level Show parameters option selects full or physically cropped resources. Watch Face Format conditions select the model assets and tap behavior based on the other settings. Existing configuration IDs, defaults, and values are preserved. The view labeled XILLVER depends only on inclination. Check the center tap and lower toggle on device.
+## Watch test
 
-To rebuild with JDK 21, Python 3, zip and unzip installed, set BUILD_TOOLS to the Android 36 build-tools directory, ANDROID_JAR to the API 36 android.jar, BUNDLETOOL to bundletool-all.jar and WFF_VALIDATOR to the WFF validator jar. Use absolute paths. Run `bash Source/build.sh` and `python3 Source/check.py` from this folder. This snapshot includes the resources. After changing the art, regenerate via `node Source/render.cjs` (Playwright Chromium, Sharp and the included data, Store/Wear and Review directories required), then `node Source/editor.cjs` (Sharp, DejaVu Sans). Use `node Source/checkpixels.cjs` to compare the clean layers to the originals. The preview shows the seven icons and excerpts of the three tap views. It is a guide, not a Samsung screenshot.
+1. Open the downloaded APK through Wear Installer 2 on your phone and target the Watch5 Pro. In the gallery select **Kerr Motion**. You can return to **Kerr Orbit** at any time.
+2. Open Customize → Gas motion. Start with **On wake · 3 seconds**. Check raising the wrist from a dark screen and separately from the always-on display. Wear OS starts the animation when the element becomes visible. Whether a particular Samsung transition retriggers it needs hardware confirmation.
+3. Wait for a sharp still. Tap the center to show the spectrum and again to return. Test the lower RELXILL/XILLVER switch. With three-view cycling enabled the center steps through the disk and both spectra. The model label appears below the graph and the parameter line describes the selected disk.
+4. Try **Off** and **Continuous while active**. Confirm that the always-on view stays static and that changing the angle, spin and parameter visibility works. The continuous option is designed to repeat for as long as the active disk is visible.
+5. For battery testing, compare Off and On wake on the same watch for matched intervals on similar days. Keep brightness, always-on setting, radio use and activity similar. Log elapsed hours, start and end charge, wake frequency, delayed first frames and any missed taps. Repeat in reverse order. Compare percentage points lost per hour. Run Continuous separately. Switch back to the original face if necessary.
 
-The validation log and memory results are under Review. The local QA signature used an ephemeral key only for generating a test APK. No production signing was performed. Future versions need a higher version code and a signer configured for the new bundle checksum.
+## Implementation
+
+The source includes the display assets, renderer, existing spectra and tests. Gas patterns are advected in the original Kerr disk coordinates with a display angular rate of 8/(r^1.5 + a*) per second. Two time offsets blend smoothly to close a 1.5-second loop. A fixed thin-disk transfer map and stationary glow preserve the shadow and beaming pattern. This illustrates differential motion. There is no physical clock calibration, time-dependent illumination or changing spectral model. The 18 frames at 12 fps have a 216 × 120 pixel canvas with a transparent date strip. Two passes target three seconds, then the face requests the 438 × 243 still. The active and ambient memory numbers are validator estimates. Tests do not measure watch battery use or substitute for a physical watch. See Tests for the actual output.
+
+## Rebuild
+
+Run from this directory on a machine with Android Build Tools 36, an API 36 platform, Java 21, Python 3 and Pillow with WebP support. Set BUILD_TOOLS, ANDROID_JAR and optionally WFF_VALIDATOR to absolute paths. Run `bash Source/apk.sh`. Use Android apksigner with your own test key. Signing keys are excluded. A rebuild signed with a different key requires removing only the earlier Kerr Motion prototype before installing it. To check the result use `python3 Source/check.py path-to.apk` and `java -jar memory-footprint.jar --watch-face path-to.apk`.
+
+For optional motion regeneration on Linux with libpng and OpenMP, the commands below recreate the intermediate ray cache and animation frames. About 1.5 GB of temporary space is needed. The static chart layers and controls are already included. No XSPEC session or website is required.
+
+```sh
+mkdir -p build/rays build/frames
+g++ -std=c++17 -O3 -fopenmp Science/source/trace.cpp -o build/trace
+g++ -std=c++17 -O3 -fopenmp Science/source/flow.cpp -lpng -o build/flow
+build/trace build/rays 4
+build/flow build/rays build/frames
+python3 Source/encode.py build/frames
+python3 Source/simulate.py
+bash Source/apk.sh
+```
+
+Source/simulate.py with a positional argument writes raw 438 × 438 RGB video at 12 fps to stdout. It illustrates three configurations using the delivered animation frames and simulated time. It is not a device recording. Science/README.md covers the original Kerr Orbit base grid.

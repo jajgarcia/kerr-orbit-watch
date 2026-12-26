@@ -1,6 +1,10 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-  <string name="watch_face_name">Kerr Orbit</string>
+  <string name="watch_face_name">Kerr Motion</string>
+  <string name="gas">Gas motion</string>
+  <string name="quiet">Off</string>
+  <string name="wake">On wake · 3 seconds</string>
+  <string name="loop">Continuous while active</string>
   <string name="inclination">Inclination</string>
   <string name="spin">Spin</string>
   <string name="by_time">Follow local time</string>

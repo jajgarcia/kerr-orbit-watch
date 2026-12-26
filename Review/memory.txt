@@ -1,3 +1,0 @@
-Starting memory footprint test with patch/qa/device.apk
-Test report:
-[MEMORY_FOOTPRINT]: ✅PASS✅ Watch Face has passed the memory footprint test. ✅ 

@@ -12,7 +12,7 @@ def dim(obj,a=0): n(obj,'Variant',mode='AMBIENT',target='alpha',value=a)
 def save(node,fn):
     xml.indent(node,space='  ')
     xml.ElementTree(node).write(home/'res'/fn,encoding='utf-8',xml_declaration=True)
-words={'watch_face_name':'Kerr Orbit','inclination':'Inclination','spin':'Spin',
+words={'watch_face_name':'Kerr Motion','gas':'Gas motion','quiet':'Off','wake':'On wake · 3 seconds','loop':'Continuous while active','inclination':'Inclination','spin':'Spin',
        'by_time':'Follow local time','by_charge':'Follow watch battery',
        'inc30':'30°','inc60':'60°','inc75':'75°','spin0':'0','spin998':'0.998',
        'parameters':'Show parameters','cycle':'Tap to cycle 3 views',
@@ -28,7 +28,7 @@ face=xml.Element('WatchFace',width='438',height='438')
 for key,value in [('CLOCK_TYPE','DIGITAL'),('PREVIEW_TIME','18:08:49')]:
     n(face,'Metadata',key=key,value=value)
 cfg=n(face,'UserConfigurations')
-for name,opts in [('inclination',['by_time','inc30','inc60','inc75']),('spin',['by_charge','spin0','spin998'])]:
+for name,opts in [('inclination',['by_time','inc30','inc60','inc75']),('spin',['by_charge','spin0','spin998']),('gas',['wake','quiet','loop'])]:
     config=n(cfg,'ListConfiguration',id=name,displayName=name,screenReaderText=name,defaultValue=0,icon="pick_"+opts[0])
     for k,opt in enumerate(opts):
         n(config,'ListOption',id=k,displayName=opt,screenReaderText=opt,icon="pick_"+opt)
@@ -92,14 +92,37 @@ for visible in ['TRUE','FALSE']:
         i=level('HOUR_0_23','inclination',[9,12,15,18],{0:1,3:2,4:3},ii)
         a=level('BATTERY_PERCENT','spin',[20,40,60,80],{0:1,4:2},ss)
         layer=branch(c,key,i+' && '+a)
+        def motion(node,cycle):
+            t='all_control' if cycle else 'view_control'
+            if cycle:
+                still(node,'Readout','legend_'+tag,**frame(348,61))
+                if pre:still(node,'Cover','cover',**frame(374,35))
+            switch=choose(node)
+            stopped=branch(switch,'off_'+t+key,match('gas',1))
+            if cycle:
+                tap(stopped,t,['thumb_'+tag,'plot_curve_'+tag,'plot_local_i'+str(angle)],105,243)
+            else:
+                tap(stopped,t,['thumb_'+tag,'mask'],105,243)
+            loop=branch(switch,'loop_'+t+key,match('gas',2))
+            wake=n(switch,'Default')
+            for parent,repeats in [(wake,'FALSE'),(loop,'TRUE')]:
+                part=n(parent,'PartAnimatedImage',name=t,**frame(105,243))
+                dim(part)
+                n(part,'ScreenReader',stringId=t)
+                n(part,'AnimationController',play='ON_VISIBLE',repeat=repeats,loopCount=2,
+                    resumePlayBack='FALSE',beforePlaying='FIRST_FRAME',afterPlaying='THUMBNAIL')
+                images=n(part,'AnimatedImages',change='TAP')
+                n(images,'AnimatedImage',resource='orbit_'+tag,format='WEBP',thumbnail='thumb_'+tag)
+                for stillname in (['plot_curve_'+tag,'plot_local_i'+str(angle)] if cycle else ['mask']):
+                    n(images,'AnimatedImage',resource=stillname,format='IMAGE',thumbnail=stillname)
         modes=choose(layer)
         seq=branch(modes,'cycle_'+key,match('cycle','TRUE'))
         date(seq)
-        tap(seq,'all_control',[pre+'cycle_'+tag,pre+'curve_'+tag,pre+'local_i'+str(angle)],105,height)
+        motion(seq,True)
         direct=n(modes,'Default')
         tap(direct,'model_control',[pre+'rel_'+tag,pre+'x_i'+str(angle)],105,height)
         date(direct)
-        tap(direct,'view_control',['disk_'+tag,'reveal'],0,348)
+        motion(direct,False)
         still(layer,'Indices','indices',**frame())
 clock=n(scene,'DigitalClock',**frame(25,108))
 dim(clock,149)
