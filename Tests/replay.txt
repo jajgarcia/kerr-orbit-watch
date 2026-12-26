@@ -1,0 +1,2 @@
+PASS. Offline compositing simulation for 25 geometries and two parameter settings, two disk frames each, both models and both navigation modes.
+Validated panel coverage, date marker, footer, and restored disk pixels. No device, lifecycle, touch dispatch or battery test.

@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="watch_face_name">Kerr Motion</string>
+  <string name="gas">Gas motion · Test 3</string>
+  <string name="quiet">Off</string>
+  <string name="wake">On wake · 3 seconds</string>
+  <string name="loop">Continuous while active</string>
+  <string name="inclination">Inclination</string>
+  <string name="spin">Spin</string>
+  <string name="by_time">Follow local time</string>
+  <string name="by_charge">Follow watch battery</string>
+  <string name="inc30">30°</string>
+  <string name="inc60">60°</string>
+  <string name="inc75">75°</string>
+  <string name="spin0">0</string>
+  <string name="spin998">0.998</string>
+  <string name="parameters">Show parameters</string>
+  <string name="cycle">Tap to cycle 3 views</string>
+  <string name="model_control">Switch between RELXILL and XILLVER</string>
+  <string name="view_control">Switch between black hole and spectrum</string>
+  <string name="all_control">Cycle through black hole, RELXILL and XILLVER</string>
+  <string name="privacy">Read privacy policy</string>
+  <string name="policy_text">Kerr Orbit privacy policy. Time, date, charge and settings are used on the watch. The face collects, stores and shares no personal data. Wear OS manages settings. Contact the developer via App support on Google Play.</string>
+</resources>

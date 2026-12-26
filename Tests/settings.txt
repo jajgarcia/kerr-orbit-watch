@@ -1,0 +1,2 @@
+ZIP integrity, resource references, icons and all 450 animation frames, durations, motion, loop seams and date transparency passed.
+349056 logical combinations covered using exhaustive hour, charge, inclination and spin selection plus structural checks on every tap mode and motion branch. No on-device test.
