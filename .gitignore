@@ -1,0 +1,17 @@
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.pem
+*.key
+*.apk
+*.aab
+*.idsig
+*.apks
+.env*
+.DS_Store
+__pycache__/
+local.properties
+.gradle/
+build/
+node_modules/
