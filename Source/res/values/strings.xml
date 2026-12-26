@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">Kerr Orbit</string>
+    <string name="switch_view">Switch between the black hole and the RELXILL X-ray spectrum</string>
+</resources>

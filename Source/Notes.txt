@@ -1,0 +1,82 @@
+KERR ORBIT    /    Source and model notes
+
+THE X-RAY SPECTRUM
+
+The plot uses the precomputed RELXILL reference FITS file maintained in the
+public thdauser/relxill repository. This is the full model, including the
+primary continuum plus reflection. The watch displays a fixed plot offline.
+The cinematic black-hole artwork is an independent illustration viewed
+closer to edge-on than the model inclination.
+
+Reference file at the exact Git commit
+https://github.com/thdauser/relxill/blob/b7376f3fa13430d91bf903f1766b534c5294afc8/test/refdata/refdata_localModels/relxill/relxill_defparam_refdat_0001.fits
+
+Git blob 4c35881ef7cd94d8f9ef2df7b6edbfba0596a364
+FITS SHA-256 2c285b05f811a896e47252d5ffc0a2aac9a72c04912f6a6f5010fd6fda4e4e00
+
+The MODEL extension gives a* = 0.998, i = 30°, Γ = 2, log ξ = 3.1,
+A_Fe = 1, E_cut = 300 keV, refl_frac = 3, q1 = q2 = 3, R_br = 15,
+R_in = −1 (ISCO), R_out = 400, z = 0 and norm = 1. This is a reference
+case from that repository snapshot. No new XSPEC run was performed.
+
+The DATA extension provides 2,000 integrated photon bins over 0.1–1,000 keV.
+For each bin, use its arithmetic midpoint E and width ΔE. As in the
+repository’s test/refdata/fits_model_struct.sl, the plotted energy flux
+per logarithmic energy interval is proportional to E² × value / ΔE.
+Keep the 1,000 bins with midpoints between 1 and 100 keV and normalize by
+the largest retained value. The energy axis is logarithmic and the vertical
+axis is linear, with a lower plotting limit of 0.4. The two markers identify
+the local maxima in the 5–7 and 15–40 keV windows at ~6.44 and ~20.75 keV.
+They are visual guides to the Fe K complex and Compton hump. They do not
+represent measured line centroids. The gold glyph also traces the model.
+
+García et al. (2014), ApJ 782, 76
+Dauser et al. (2014), MNRAS 444, L100
+https://www.sternwarte.uni-erlangen.de/~dauser/research/relxill/
+
+The package includes the derived table and plot. It does not redistribute
+the model code. The artist’s depiction was created for this watch face.
+Space Grotesk Bold is included under the SIL Open Font License in res/raw/ofl.txt.
+
+
+EDITING AND BUILDING
+
+The Android manifest and res/ directory are a Watch Face Format project.
+The live clock, date, orbiting seconds marker, ambient state and tap action
+are in res/raw/watchface.xml. The single Images element cycles between
+horizon and spectrum. Device time formatting follows the system. Date text
+uses the device locale. The separate browser preview uses English date text.
+
+Keep the supplied PNGs to build directly. To regenerate the chart, use
+model/spectrum.csv or recreate the CSV with Python, NumPy and Astropy.
+
+   python3 model/spectrum.py /path/to/relxill_defparam_refdat_0001.fits
+
+The two-dimensional graphics are generated from the CSV with Node.js,
+Playwright and Chromium. If editing the model or energy range, adjust the
+vertical scale, labels and peak windows in model/dial.cjs as needed.
+
+   npm install --no-save playwright
+   npx playwright install chromium
+   node model/dial.cjs
+
+The clock layout, bitmap assets and preview should be revised together if
+the design changes. The picker preview is res/drawable-nodpi/preview.png.
+The web preview embeds a snapshot of the design.
+
+To rebuild from this folder on macOS or Linux, install a JDK with keytool,
+Android SDK Platform 35 and Build-Tools 35.0.0. Set ANDROID_HOME if your
+SDK is outside ~/Library/Android/sdk. Then run
+
+   bash build.sh
+
+The build produces build/KerrOrbit.apk and verifies it with apksigner.
+On first use keytool asks for a password for your own new signing key in
+~/.kerrorbit/personal.p12. Keep that key and password private for updates.
+The prebuilt test APK was signed separately. Its private key is excluded.
+Use a different package name in AndroidManifest.xml to install an edited
+build alongside the test APK, or remove the test build first.
+
+Watch Face Format
+https://developer.android.com/training/wearables/wff
+https://developer.android.com/reference/wear-os/wff/group/part/image/images

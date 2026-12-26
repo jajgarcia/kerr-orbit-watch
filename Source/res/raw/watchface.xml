@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="438" height="438">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:09"/>
+    <Scene backgroundColor="#000000">
+        <!-- This is the only interactive layer. The system owns its two states. -->
+        <PartImage name="Observation" x="0" y="0" width="438" height="438">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <ScreenReader stringId="switch_view"/>
+            <Images change="TAP">
+                <Image resource="horizon"/>
+                <Image resource="spectrum"/>
+            </Images>
+        </PartImage>
+        <PartImage name="Indices" x="0" y="0" width="438" height="438">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Image resource="indices"/>
+        </PartImage>
+        <PartImage name="Ambient orbit" x="0" y="0" width="438" height="438" alpha="0">
+            <Variant mode="AMBIENT" target="alpha" value="255"/>
+            <Image resource="ambient"/>
+        </PartImage>
+        <DigitalClock x="0" y="25" width="438" height="108">
+            <Variant mode="AMBIENT" target="alpha" value="149"/>
+            <TimeText x="0" y="0" width="438" height="108" format="hh:mm"
+                      hourFormat="SYNC_TO_DEVICE" align="CENTER">
+                <Font family="spacebold" size="74" color="#FFF6E7"/>
+            </TimeText>
+        </DigitalClock>
+        <PartText name="Date" x="26" y="316" width="386" height="46">
+            <Variant mode="AMBIENT" target="alpha" value="145"/>
+            <Text align="CENTER" maxLines="1">
+                <Font family="spacebold" size="25" color="#F1E6D6"><Upper><Template>%s  %s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY_Z]"/><Parameter expression="[MONTH_S]"/></Template></Upper></Font>
+            </Text>
+        </PartText>
+        <PartDraw name="Orbital seconds" x="0" y="0" width="438" height="438" pivotX="0.5" pivotY="0.5">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="angle" value="[SECOND] * 6"/>
+            <Ellipse x="212" y="4" width="14" height="14"><Fill color="#160B04"/></Ellipse>
+            <Ellipse x="213.5" y="5.5" width="11" height="11"><Fill color="#FFA638"/></Ellipse>
+            <Ellipse x="216" y="8" width="6" height="6"><Fill color="#FFF0BC"/></Ellipse>
+        </PartDraw>
+    </Scene>
+</WatchFace>
