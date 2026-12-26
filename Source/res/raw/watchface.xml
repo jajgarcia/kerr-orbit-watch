@@ -122,7 +122,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a0_i30" format="WEBP" thumbnail="thumb_a0_i30" />
                           <AnimatedImage resource="plot_curve_a0_i30" format="IMAGE" thumbnail="plot_curve_a0_i30" />
@@ -185,7 +185,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a0_i30" format="WEBP" thumbnail="thumb_a0_i30" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -252,7 +252,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a250_i30" format="WEBP" thumbnail="thumb_a250_i30" />
                           <AnimatedImage resource="plot_curve_a250_i30" format="IMAGE" thumbnail="plot_curve_a250_i30" />
@@ -315,7 +315,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a250_i30" format="WEBP" thumbnail="thumb_a250_i30" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -382,7 +382,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a500_i30" format="WEBP" thumbnail="thumb_a500_i30" />
                           <AnimatedImage resource="plot_curve_a500_i30" format="IMAGE" thumbnail="plot_curve_a500_i30" />
@@ -445,7 +445,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a500_i30" format="WEBP" thumbnail="thumb_a500_i30" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -512,7 +512,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a750_i30" format="WEBP" thumbnail="thumb_a750_i30" />
                           <AnimatedImage resource="plot_curve_a750_i30" format="IMAGE" thumbnail="plot_curve_a750_i30" />
@@ -575,7 +575,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a750_i30" format="WEBP" thumbnail="thumb_a750_i30" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -642,7 +642,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a998_i30" format="WEBP" thumbnail="thumb_a998_i30" />
                           <AnimatedImage resource="plot_curve_a998_i30" format="IMAGE" thumbnail="plot_curve_a998_i30" />
@@ -705,7 +705,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a998_i30" format="WEBP" thumbnail="thumb_a998_i30" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -772,7 +772,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a0_i40" format="WEBP" thumbnail="thumb_a0_i40" />
                           <AnimatedImage resource="plot_curve_a0_i40" format="IMAGE" thumbnail="plot_curve_a0_i40" />
@@ -835,7 +835,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a0_i40" format="WEBP" thumbnail="thumb_a0_i40" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -902,7 +902,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a250_i40" format="WEBP" thumbnail="thumb_a250_i40" />
                           <AnimatedImage resource="plot_curve_a250_i40" format="IMAGE" thumbnail="plot_curve_a250_i40" />
@@ -965,7 +965,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a250_i40" format="WEBP" thumbnail="thumb_a250_i40" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -1032,7 +1032,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a500_i40" format="WEBP" thumbnail="thumb_a500_i40" />
                           <AnimatedImage resource="plot_curve_a500_i40" format="IMAGE" thumbnail="plot_curve_a500_i40" />
@@ -1095,7 +1095,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a500_i40" format="WEBP" thumbnail="thumb_a500_i40" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -1162,7 +1162,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a750_i40" format="WEBP" thumbnail="thumb_a750_i40" />
                           <AnimatedImage resource="plot_curve_a750_i40" format="IMAGE" thumbnail="plot_curve_a750_i40" />
@@ -1225,7 +1225,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a750_i40" format="WEBP" thumbnail="thumb_a750_i40" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -1292,7 +1292,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a998_i40" format="WEBP" thumbnail="thumb_a998_i40" />
                           <AnimatedImage resource="plot_curve_a998_i40" format="IMAGE" thumbnail="plot_curve_a998_i40" />
@@ -1355,7 +1355,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a998_i40" format="WEBP" thumbnail="thumb_a998_i40" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -1422,7 +1422,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a0_i50" format="WEBP" thumbnail="thumb_a0_i50" />
                           <AnimatedImage resource="plot_curve_a0_i50" format="IMAGE" thumbnail="plot_curve_a0_i50" />
@@ -1485,7 +1485,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a0_i50" format="WEBP" thumbnail="thumb_a0_i50" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -1552,7 +1552,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a250_i50" format="WEBP" thumbnail="thumb_a250_i50" />
                           <AnimatedImage resource="plot_curve_a250_i50" format="IMAGE" thumbnail="plot_curve_a250_i50" />
@@ -1615,7 +1615,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a250_i50" format="WEBP" thumbnail="thumb_a250_i50" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -1682,7 +1682,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a500_i50" format="WEBP" thumbnail="thumb_a500_i50" />
                           <AnimatedImage resource="plot_curve_a500_i50" format="IMAGE" thumbnail="plot_curve_a500_i50" />
@@ -1745,7 +1745,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a500_i50" format="WEBP" thumbnail="thumb_a500_i50" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -1812,7 +1812,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a750_i50" format="WEBP" thumbnail="thumb_a750_i50" />
                           <AnimatedImage resource="plot_curve_a750_i50" format="IMAGE" thumbnail="plot_curve_a750_i50" />
@@ -1875,7 +1875,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a750_i50" format="WEBP" thumbnail="thumb_a750_i50" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -1942,7 +1942,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a998_i50" format="WEBP" thumbnail="thumb_a998_i50" />
                           <AnimatedImage resource="plot_curve_a998_i50" format="IMAGE" thumbnail="plot_curve_a998_i50" />
@@ -2005,7 +2005,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a998_i50" format="WEBP" thumbnail="thumb_a998_i50" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -2072,7 +2072,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a0_i60" format="WEBP" thumbnail="thumb_a0_i60" />
                           <AnimatedImage resource="plot_curve_a0_i60" format="IMAGE" thumbnail="plot_curve_a0_i60" />
@@ -2135,7 +2135,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a0_i60" format="WEBP" thumbnail="thumb_a0_i60" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -2202,7 +2202,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a250_i60" format="WEBP" thumbnail="thumb_a250_i60" />
                           <AnimatedImage resource="plot_curve_a250_i60" format="IMAGE" thumbnail="plot_curve_a250_i60" />
@@ -2265,7 +2265,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a250_i60" format="WEBP" thumbnail="thumb_a250_i60" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -2332,7 +2332,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a500_i60" format="WEBP" thumbnail="thumb_a500_i60" />
                           <AnimatedImage resource="plot_curve_a500_i60" format="IMAGE" thumbnail="plot_curve_a500_i60" />
@@ -2395,7 +2395,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a500_i60" format="WEBP" thumbnail="thumb_a500_i60" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -2462,7 +2462,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a750_i60" format="WEBP" thumbnail="thumb_a750_i60" />
                           <AnimatedImage resource="plot_curve_a750_i60" format="IMAGE" thumbnail="plot_curve_a750_i60" />
@@ -2525,7 +2525,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a750_i60" format="WEBP" thumbnail="thumb_a750_i60" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -2592,7 +2592,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a998_i60" format="WEBP" thumbnail="thumb_a998_i60" />
                           <AnimatedImage resource="plot_curve_a998_i60" format="IMAGE" thumbnail="plot_curve_a998_i60" />
@@ -2655,7 +2655,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a998_i60" format="WEBP" thumbnail="thumb_a998_i60" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -2722,7 +2722,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a0_i75" format="WEBP" thumbnail="thumb_a0_i75" />
                           <AnimatedImage resource="plot_curve_a0_i75" format="IMAGE" thumbnail="plot_curve_a0_i75" />
@@ -2785,7 +2785,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a0_i75" format="WEBP" thumbnail="thumb_a0_i75" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -2852,7 +2852,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a250_i75" format="WEBP" thumbnail="thumb_a250_i75" />
                           <AnimatedImage resource="plot_curve_a250_i75" format="IMAGE" thumbnail="plot_curve_a250_i75" />
@@ -2915,7 +2915,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a250_i75" format="WEBP" thumbnail="thumb_a250_i75" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -2982,7 +2982,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a500_i75" format="WEBP" thumbnail="thumb_a500_i75" />
                           <AnimatedImage resource="plot_curve_a500_i75" format="IMAGE" thumbnail="plot_curve_a500_i75" />
@@ -3045,7 +3045,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a500_i75" format="WEBP" thumbnail="thumb_a500_i75" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -3112,7 +3112,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a750_i75" format="WEBP" thumbnail="thumb_a750_i75" />
                           <AnimatedImage resource="plot_curve_a750_i75" format="IMAGE" thumbnail="plot_curve_a750_i75" />
@@ -3175,7 +3175,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a750_i75" format="WEBP" thumbnail="thumb_a750_i75" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -3242,7 +3242,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a998_i75" format="WEBP" thumbnail="thumb_a998_i75" />
                           <AnimatedImage resource="plot_curve_a998_i75" format="IMAGE" thumbnail="plot_curve_a998_i75" />
@@ -3305,7 +3305,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a998_i75" format="WEBP" thumbnail="thumb_a998_i75" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -3416,7 +3416,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a0_i30" format="WEBP" thumbnail="thumb_a0_i30" />
                           <AnimatedImage resource="plot_curve_a0_i30" format="IMAGE" thumbnail="plot_curve_a0_i30" />
@@ -3479,7 +3479,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a0_i30" format="WEBP" thumbnail="thumb_a0_i30" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -3549,7 +3549,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a250_i30" format="WEBP" thumbnail="thumb_a250_i30" />
                           <AnimatedImage resource="plot_curve_a250_i30" format="IMAGE" thumbnail="plot_curve_a250_i30" />
@@ -3612,7 +3612,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a250_i30" format="WEBP" thumbnail="thumb_a250_i30" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -3682,7 +3682,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a500_i30" format="WEBP" thumbnail="thumb_a500_i30" />
                           <AnimatedImage resource="plot_curve_a500_i30" format="IMAGE" thumbnail="plot_curve_a500_i30" />
@@ -3745,7 +3745,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a500_i30" format="WEBP" thumbnail="thumb_a500_i30" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -3815,7 +3815,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a750_i30" format="WEBP" thumbnail="thumb_a750_i30" />
                           <AnimatedImage resource="plot_curve_a750_i30" format="IMAGE" thumbnail="plot_curve_a750_i30" />
@@ -3878,7 +3878,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a750_i30" format="WEBP" thumbnail="thumb_a750_i30" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -3948,7 +3948,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a998_i30" format="WEBP" thumbnail="thumb_a998_i30" />
                           <AnimatedImage resource="plot_curve_a998_i30" format="IMAGE" thumbnail="plot_curve_a998_i30" />
@@ -4011,7 +4011,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a998_i30" format="WEBP" thumbnail="thumb_a998_i30" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -4081,7 +4081,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a0_i40" format="WEBP" thumbnail="thumb_a0_i40" />
                           <AnimatedImage resource="plot_curve_a0_i40" format="IMAGE" thumbnail="plot_curve_a0_i40" />
@@ -4144,7 +4144,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a0_i40" format="WEBP" thumbnail="thumb_a0_i40" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -4214,7 +4214,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a250_i40" format="WEBP" thumbnail="thumb_a250_i40" />
                           <AnimatedImage resource="plot_curve_a250_i40" format="IMAGE" thumbnail="plot_curve_a250_i40" />
@@ -4277,7 +4277,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a250_i40" format="WEBP" thumbnail="thumb_a250_i40" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -4347,7 +4347,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a500_i40" format="WEBP" thumbnail="thumb_a500_i40" />
                           <AnimatedImage resource="plot_curve_a500_i40" format="IMAGE" thumbnail="plot_curve_a500_i40" />
@@ -4410,7 +4410,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a500_i40" format="WEBP" thumbnail="thumb_a500_i40" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -4480,7 +4480,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a750_i40" format="WEBP" thumbnail="thumb_a750_i40" />
                           <AnimatedImage resource="plot_curve_a750_i40" format="IMAGE" thumbnail="plot_curve_a750_i40" />
@@ -4543,7 +4543,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a750_i40" format="WEBP" thumbnail="thumb_a750_i40" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -4613,7 +4613,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a998_i40" format="WEBP" thumbnail="thumb_a998_i40" />
                           <AnimatedImage resource="plot_curve_a998_i40" format="IMAGE" thumbnail="plot_curve_a998_i40" />
@@ -4676,7 +4676,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a998_i40" format="WEBP" thumbnail="thumb_a998_i40" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -4746,7 +4746,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a0_i50" format="WEBP" thumbnail="thumb_a0_i50" />
                           <AnimatedImage resource="plot_curve_a0_i50" format="IMAGE" thumbnail="plot_curve_a0_i50" />
@@ -4809,7 +4809,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a0_i50" format="WEBP" thumbnail="thumb_a0_i50" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -4879,7 +4879,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a250_i50" format="WEBP" thumbnail="thumb_a250_i50" />
                           <AnimatedImage resource="plot_curve_a250_i50" format="IMAGE" thumbnail="plot_curve_a250_i50" />
@@ -4942,7 +4942,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a250_i50" format="WEBP" thumbnail="thumb_a250_i50" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -5012,7 +5012,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a500_i50" format="WEBP" thumbnail="thumb_a500_i50" />
                           <AnimatedImage resource="plot_curve_a500_i50" format="IMAGE" thumbnail="plot_curve_a500_i50" />
@@ -5075,7 +5075,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a500_i50" format="WEBP" thumbnail="thumb_a500_i50" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -5145,7 +5145,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a750_i50" format="WEBP" thumbnail="thumb_a750_i50" />
                           <AnimatedImage resource="plot_curve_a750_i50" format="IMAGE" thumbnail="plot_curve_a750_i50" />
@@ -5208,7 +5208,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a750_i50" format="WEBP" thumbnail="thumb_a750_i50" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -5278,7 +5278,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a998_i50" format="WEBP" thumbnail="thumb_a998_i50" />
                           <AnimatedImage resource="plot_curve_a998_i50" format="IMAGE" thumbnail="plot_curve_a998_i50" />
@@ -5341,7 +5341,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a998_i50" format="WEBP" thumbnail="thumb_a998_i50" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -5411,7 +5411,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a0_i60" format="WEBP" thumbnail="thumb_a0_i60" />
                           <AnimatedImage resource="plot_curve_a0_i60" format="IMAGE" thumbnail="plot_curve_a0_i60" />
@@ -5474,7 +5474,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a0_i60" format="WEBP" thumbnail="thumb_a0_i60" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -5544,7 +5544,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a250_i60" format="WEBP" thumbnail="thumb_a250_i60" />
                           <AnimatedImage resource="plot_curve_a250_i60" format="IMAGE" thumbnail="plot_curve_a250_i60" />
@@ -5607,7 +5607,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a250_i60" format="WEBP" thumbnail="thumb_a250_i60" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -5677,7 +5677,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a500_i60" format="WEBP" thumbnail="thumb_a500_i60" />
                           <AnimatedImage resource="plot_curve_a500_i60" format="IMAGE" thumbnail="plot_curve_a500_i60" />
@@ -5740,7 +5740,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a500_i60" format="WEBP" thumbnail="thumb_a500_i60" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -5810,7 +5810,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a750_i60" format="WEBP" thumbnail="thumb_a750_i60" />
                           <AnimatedImage resource="plot_curve_a750_i60" format="IMAGE" thumbnail="plot_curve_a750_i60" />
@@ -5873,7 +5873,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a750_i60" format="WEBP" thumbnail="thumb_a750_i60" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -5943,7 +5943,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a998_i60" format="WEBP" thumbnail="thumb_a998_i60" />
                           <AnimatedImage resource="plot_curve_a998_i60" format="IMAGE" thumbnail="plot_curve_a998_i60" />
@@ -6006,7 +6006,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a998_i60" format="WEBP" thumbnail="thumb_a998_i60" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -6076,7 +6076,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a0_i75" format="WEBP" thumbnail="thumb_a0_i75" />
                           <AnimatedImage resource="plot_curve_a0_i75" format="IMAGE" thumbnail="plot_curve_a0_i75" />
@@ -6139,7 +6139,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a0_i75" format="WEBP" thumbnail="thumb_a0_i75" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -6209,7 +6209,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a250_i75" format="WEBP" thumbnail="thumb_a250_i75" />
                           <AnimatedImage resource="plot_curve_a250_i75" format="IMAGE" thumbnail="plot_curve_a250_i75" />
@@ -6272,7 +6272,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a250_i75" format="WEBP" thumbnail="thumb_a250_i75" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -6342,7 +6342,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a500_i75" format="WEBP" thumbnail="thumb_a500_i75" />
                           <AnimatedImage resource="plot_curve_a500_i75" format="IMAGE" thumbnail="plot_curve_a500_i75" />
@@ -6405,7 +6405,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a500_i75" format="WEBP" thumbnail="thumb_a500_i75" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -6475,7 +6475,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a750_i75" format="WEBP" thumbnail="thumb_a750_i75" />
                           <AnimatedImage resource="plot_curve_a750_i75" format="IMAGE" thumbnail="plot_curve_a750_i75" />
@@ -6538,7 +6538,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a750_i75" format="WEBP" thumbnail="thumb_a750_i75" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />
@@ -6608,7 +6608,7 @@
                       <PartAnimatedImage name="all_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="all_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a998_i75" format="WEBP" thumbnail="thumb_a998_i75" />
                           <AnimatedImage resource="plot_curve_a998_i75" format="IMAGE" thumbnail="plot_curve_a998_i75" />
@@ -6671,7 +6671,7 @@
                       <PartAnimatedImage name="view_control" x="0" y="105" width="438" height="243">
                         <Variant mode="AMBIENT" target="alpha" value="0" />
                         <ScreenReader stringId="view_control" />
-                        <AnimationController play="ON_VISIBLE" repeat="TRUE" loopCount="2" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="THUMBNAIL" />
+                        <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="DO_NOTHING" />
                         <AnimatedImages change="TAP">
                           <AnimatedImage resource="orbit_a998_i75" format="WEBP" thumbnail="thumb_a998_i75" />
                           <AnimatedImage resource="mask" format="IMAGE" thumbnail="mask" />

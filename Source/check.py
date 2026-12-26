@@ -149,9 +149,15 @@ for visible in ['TRUE','FALSE']:
                     assert part.find('Variant[@mode="AMBIENT"]').get('value')=='0'
                     assert int(part.get('y'))+int(part.get('height'))==348
                     controller=part.find('AnimationController')
-                    assert controller.get('play')=='ON_VISIBLE'
-                    assert controller.get('repeat')==('TRUE' if gas=='2' else 'FALSE')
-                    assert controller.get('loopCount')=='2' and controller.get('afterPlaying')=='THUMBNAIL'
+                    if gas=='2':
+                        assert set(controller.get('play').split())=={'ON_VISIBLE','TAP'}
+                        assert controller.get('repeat')=='TRUE'
+                        assert controller.get('loopCount') is None
+                        assert controller.get('afterPlaying')=='DO_NOTHING'
+                    else:
+                        assert controller.get('play')=='ON_VISIBLE'
+                        assert controller.get('repeat')=='FALSE'
+                        assert controller.get('loopCount')=='2' and controller.get('afterPlaying')=='THUMBNAIL'
                     assert part.find('AnimatedImages').get('change')=='TAP'
                     children=part.findall('AnimatedImages/AnimatedImage')
                     assert [c.get('resource') for c in children]==['orbit_'+key]+tail

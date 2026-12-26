@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="org.kerrorbit.motionlab" android:versionCode="40001" android:versionName="4.0-test1">
+    package="org.kerrorbit.motionlab" android:versionCode="40002" android:versionName="4.0-test2">
     <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="36"/>
     <uses-feature android:name="android.hardware.type.watch" android:required="true"/>
     <application android:label="@string/watch_face_name" android:icon="@drawable/preview" android:hasCode="false"

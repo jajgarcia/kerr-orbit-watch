@@ -1,6 +1,12 @@
-# Kerr Motion · 4.0-test1
+# Kerr Motion · 4.0-test2
 
 This Wear OS prototype uses its own application ID, org.kerrorbit.motionlab. It can coexist with Kerr Orbit 3.0.1. It does not replace the Play build, send telemetry, request permissions or include an executable. Keep the installed production face as a fallback.
+
+## Returning from the spectrum
+
+This APK updates the original Kerr Motion test1 package in place using the same test certificate and a higher version code (40002). The Continuous controller requests playback on both visibility and tap events. The other motion modes, image resources and view order are unchanged.
+
+On the watch, select Continuous and tap from the disk to the spectrum. Wait three seconds, return to the disk and watch for at least five seconds without lowering your wrist. Repeat a few times. Try both RELXILL and XILLVER, then enable three-view cycling and repeat. The animation can restart from its first frame. The goal is sustained movement after each return. The event-model regression test checks the requested playback triggers. Only a device test can confirm how the renderer handles them.
 
 ## Watch test
 

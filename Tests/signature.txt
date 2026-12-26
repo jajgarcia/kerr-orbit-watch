@@ -1,0 +1,17 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): false
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Kerr Orbit Motion local prototype
+Signer #1 certificate SHA-256 digest: 14fda8311ce49aeebf6ae55bab8c6655c34173f8bd81bc72a3a7194813a9754d
+Signer #1 certificate SHA-1 digest: 0c62eb82d8a8e03c7244237e50be41c0e4008b9d
+Signer #1 certificate MD5 digest: 2ae42ef2ce7881a4b470aaf125433d3c
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 3072
+Signer #1 public key SHA-256 digest: 6089d05f1a2a13136df267461432b7e3b8f525cbde344374579888069e2cae29
+Signer #1 public key SHA-1 digest: a7307eb442be251cf54f08c9dc871f57c301092c
+Signer #1 public key MD5 digest: 7b647a74f03140634d4e5a43c61321db

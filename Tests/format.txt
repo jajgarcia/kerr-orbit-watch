@@ -1,0 +1,2 @@
+INFO: WFF Validation Application Version 1.8.0-SNAPSHOT. Maximum Supported Format Version #5
+INFO: ✅  PASSED : res/raw/watchface.xml is valid against watch face format version #1

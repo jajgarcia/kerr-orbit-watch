@@ -1,0 +1,2 @@
+Event model requests playback on all 800 returns across 100 continuous-mode branches.
+Baseline had zero tap replay requests. All non-controller XML and other packaged res/ assets match test1.

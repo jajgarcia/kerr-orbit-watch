@@ -109,8 +109,14 @@ for visible in ['TRUE','FALSE']:
                 part=n(parent,'PartAnimatedImage',name=t,**frame(105,243))
                 dim(part)
                 n(part,'ScreenReader',stringId=t)
-                n(part,'AnimationController',play='ON_VISIBLE',repeat=repeats,loopCount=2,
-                    resumePlayBack='FALSE',beforePlaying='FIRST_FRAME',afterPlaying='THUMBNAIL')
+                # Changing a nested image doesn't necessarily re-show its parent.
+                # Explicitly fire playback on a view tap as well as on visibility.
+                if repeats=='TRUE':
+                    n(part,'AnimationController',play='ON_VISIBLE TAP',repeat='TRUE',
+                      resumePlayBack='FALSE',beforePlaying='FIRST_FRAME',afterPlaying='DO_NOTHING')
+                else:
+                    n(part,'AnimationController',play='ON_VISIBLE',repeat='FALSE',loopCount=2,
+                      resumePlayBack='FALSE',beforePlaying='FIRST_FRAME',afterPlaying='THUMBNAIL')
                 images=n(part,'AnimatedImages',change='TAP')
                 n(images,'AnimatedImage',resource='orbit_'+tag,format='WEBP',thumbnail='thumb_'+tag)
                 for stillname in (['plot_curve_'+tag,'plot_local_i'+str(angle)] if cycle else ['mask']):
