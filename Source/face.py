@@ -2,7 +2,6 @@
 from pathlib import Path
 import xml.etree.ElementTree as xml
 from itertools import product
-from copy import deepcopy
 home=Path(__file__).resolve().parent
 def n(parent,kind,**attrs):
     return xml.SubElement(parent,kind,{a:str(b) for a,b in attrs.items()})
@@ -16,7 +15,7 @@ def save(node,fn):
 words={'watch_face_name':'Kerr Orbit','inclination':'Inclination','spin':'Spin',
        'by_time':'Follow local time','by_charge':'Follow watch battery',
        'inc30':'30°','inc60':'60°','inc75':'75°','spin0':'0','spin998':'0.998',
-       'parameters':'Show parameters','cycle':'Cycle all views with one tap',
+       'parameters':'Show parameters','cycle':'Tap to cycle 3 views',
        'model_control':'Switch between RELXILL and XILLVER',
        'view_control':'Switch between black hole and spectrum',
        'all_control':'Cycle through black hole, RELXILL and XILLVER',
@@ -30,9 +29,9 @@ for key,value in [('CLOCK_TYPE','DIGITAL'),('PREVIEW_TIME','18:08:49')]:
     n(face,'Metadata',key=key,value=value)
 cfg=n(face,'UserConfigurations')
 for name,opts in [('inclination',['by_time','inc30','inc60','inc75']),('spin',['by_charge','spin0','spin998'])]:
-    config=n(cfg,'ListConfiguration',id=name,displayName=name,screenReaderText=name,defaultValue=0)
+    config=n(cfg,'ListConfiguration',id=name,displayName=name,screenReaderText=name,defaultValue=0,icon="pick_"+opts[0])
     for k,opt in enumerate(opts):
-        n(config,'ListOption',id=k,displayName=opt,screenReaderText=opt)
+        n(config,'ListOption',id=k,displayName=opt,screenReaderText=opt,icon="pick_"+opt)
 for name,default in [('parameters','TRUE'),('cycle','FALSE'),('privacy','FALSE')]:
     n(cfg,'BooleanConfiguration',id=name,displayName=name,screenReaderText=name,defaultValue=default)
 scene=n(face,'Scene',backgroundColor='#000000')
@@ -53,60 +52,55 @@ def date(node,ambient=False):
     tpl=n(n(font,'Upper'),'Template')
     tpl.text='%s  %s %s'
     for expr in ('[DAY_OF_WEEK_S]','[DAY_Z]','[MONTH_S]'):n(tpl,'Parameter',expression=expr)
-def pair(parent,angle,spin):
-    tag=f'a{spin}_i{angle}'
-    slot=group(parent,tag)
-    mode=n(slot,'BooleanConfiguration',id='cycle')
-    # Lower hit region extends beyond the top view, so its exposed switch remains reachable.
-    touch=group(n(mode,'BooleanOption',id='FALSE'),'Direct '+tag)
-    tap(touch,'model_control',['rel_'+tag,'x_i'+str(angle)],105,304)
-    date(touch)
-    tap(touch,'view_control',['disk_'+tag,'reveal'],0,348)
-    # One hit region, no overlapping interactive layers.
-    single=group(n(mode,'BooleanOption',id='TRUE'),'Sequence '+tag)
-    date(single)
-    tap(single,'all_control',['cycle_'+tag,'curve_'+tag,'local_i'+str(angle)],105,304)
+
+def branch(cond,key,expr):
+    n(cond.find('Expressions'),'Expression',name=key).text=expr
+    return n(cond,'Compare',expression=key)
+def choose(node):
+    c=n(node,'Condition')
+    n(c,'Expressions')
+    return c
+def match(setting,code):
+    return f'[CONFIGURATION.{setting}] == "{code}"'
+def level(key,setting,auto,manual,idx):
+    rules=[match(setting,0)]
+    if idx:rules.append(f'[{key}] >= {auto[idx-1]}')
+    if idx<len(auto):rules.append(f'[{key}] < {auto[idx]}')
+    a='('+' && '.join(rules)+')'
+    if idx in manual:a='('+match(setting,manual[idx])+' || '+a+')'
+    return a
 ambient=still(scene,'Ambient ring','ambient',alpha=0,**frame())
 dim(ambient,255)
 date(scene,True)
-page=n(scene,'BooleanConfiguration',id='privacy')
-active=group(n(page,'BooleanOption',id='FALSE'),'Active display')
-dim(active)
-inc=n(active,'ListConfiguration',id='inclination')
-angles=[30,40,50,60,75]
-spins=[0,250,500,750,998]
-cutI={30:9,40:12,50:15,60:18}
-cutS={0:20,250:40,500:60,750:80}
-for j,lock_i in enumerate([None,30,60,75]):
-    section=group(n(inc,'ListOption',id=j),f'Inclination {j}')
-    sc=n(section,'ListConfiguration',id='spin')
-    for k,lock_s in enumerate([None,0,998]):
-        container=n(sc,'ListOption',id=k)
-        if lock_i is not None and lock_s is not None:
-            pair(container,lock_i,lock_s)
-            continue
-        root=group(container,f'Schedule {j} {k}')
-        cond=n(root,'Condition')
-        exprs=n(cond,'Expressions')
-        # WFF uses the first true Compare. Each ordered row ends with its final spin band.
-        for i,a in product(angles if lock_i is None else [lock_i],spins if lock_s is None else [lock_s]):
-            predicates=[]
-            if lock_i is None and i in cutI:predicates.append(f'([HOUR_0_23] < {cutI[i]})')
-            if lock_s is None and a in cutS:predicates.append(f'([BATTERY_PERCENT] < {cutS[a]})')
-            if predicates:
-                key=f'pick{j}_{k}_{i}_{a}'
-                n(exprs,'Expression',name=key).text=' && '.join(predicates)
-                state=n(cond,'Compare',expression=key)
-            else: state=n(cond,'Default')
-            pair(state,i,a)
-readout=n(active,'BooleanConfiguration',id='parameters')
-still(n(readout,'BooleanOption',id='FALSE'),'Hide readout','mask',x=110,y=374,width=218,height=26)
-still(n(readout,'BooleanOption',id='TRUE'),'Show readout','clear',x=0,y=0,width=1,height=1)
-still(active,'Indices','indices',**frame())
-info=group(n(page,'BooleanOption',id='TRUE'),'Privacy policy')
-dim(info)
-policy=still(info,'Kerr Orbit privacy policy','policy',**frame())
-n(policy,'ScreenReader',stringId='policy_text')
+# Keep a single native configuration at scene level. No child configuration elements.
+readout=n(scene,'BooleanConfiguration',id='parameters')
+for visible in ['TRUE','FALSE']:
+    suff='full' if visible=='TRUE' else 'clean'
+    pre='' if visible=='TRUE' else 'clean_'
+    height=304 if visible=='TRUE' else 269
+    root=group(n(readout,'BooleanOption',id=visible),'Active '+suff)
+    dim(root)
+    c=choose(root)
+    info=branch(c,'policy_'+suff,match('privacy','TRUE'))
+    policy=still(info,'Kerr Orbit privacy policy','policy',**frame())
+    n(policy,'ScreenReader',stringId='policy_text')
+    for ii,ss in product(range(5),range(5)):
+        angle=[30,40,50,60,75][ii]
+        spin=[0,250,500,750,998][ss]
+        tag=f'a{spin}_i{angle}'
+        key=suff+'_'+tag
+        i=level('HOUR_0_23','inclination',[9,12,15,18],{0:1,3:2,4:3},ii)
+        a=level('BATTERY_PERCENT','spin',[20,40,60,80],{0:1,4:2},ss)
+        layer=branch(c,key,i+' && '+a)
+        modes=choose(layer)
+        seq=branch(modes,'cycle_'+key,match('cycle','TRUE'))
+        date(seq)
+        tap(seq,'all_control',[pre+'cycle_'+tag,pre+'curve_'+tag,pre+'local_i'+str(angle)],105,height)
+        direct=n(modes,'Default')
+        tap(direct,'model_control',[pre+'rel_'+tag,pre+'x_i'+str(angle)],105,height)
+        date(direct)
+        tap(direct,'view_control',['disk_'+tag,'reveal'],0,348)
+        still(layer,'Indices','indices',**frame())
 clock=n(scene,'DigitalClock',**frame(25,108))
 dim(clock,149)
 time=n(clock,'TimeText',format='hh:mm',hourFormat='SYNC_TO_DEVICE',align='CENTER',**frame(0,108))

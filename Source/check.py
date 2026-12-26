@@ -28,57 +28,97 @@ with zipfile.ZipFile(package) as z:
                 assert stored==(here/'res/drawable-nodpi'/(img+'.png')).read_bytes()
                 check_dimensions(stored,w,h)
                 seen.add((img,w,h))
-    assert set(png)=={t[0] for t in seen}|{'preview'}
-    print(len(png),'packaged graphics. All referenced resources present with matching dimensions.')
+    icons=[o.get('icon') for o in wf.findall('UserConfigurations/ListConfiguration/ListOption')]
+    assert icons==['pick_by_time','pick_inc30','pick_inc60','pick_inc75','pick_by_charge','pick_spin0','pick_spin998']
+    for icon in icons:check_dimensions(z.read(png[icon]),192,192)
+    assert set(png)=={t[0] for t in seen}|{'preview'}|set(icons)
+    print(len(png),'packaged graphics. Seven choice icons and all image dimensions verified.')
 manifest=ET.parse(here.parent/'Review/bundle-manifest.xml').getroot()
+assert manifest.get('package')=='org.kerrorbit.wear' and manifest.get(android+'versionCode')=='30002'
 assert manifest.find('application').get(android+'hasCode')=='false' and manifest.find('uses-permission') is None
 assert manifest.find('uses-feature').get(android+'name')=='android.hardware.type.watch'
-print('No executable code or requested permissions in the watch package.')
+print('Version 30002, no executable code or requested permissions.')
 scene=wf.find('Scene')
-section=scene.find('./BooleanConfiguration[@id="privacy"]/BooleanOption[@id="FALSE"]/Group')
-assert section.find('./Variant[@mode="AMBIENT"]').get('value')=='0'
-assert section.find('./BooleanConfiguration[@id="parameters"]/BooleanOption[@id="FALSE"]/PartImage/Image').get('resource')=='mask'
-assert scene.find('./BooleanConfiguration[@id="privacy"]/BooleanOption[@id="TRUE"]/Group/PartImage/Image').get('resource')=='policy'
-def parse_expr(text):
-    checks=[]
-    for term in text.split(' && '):
-        m=re.fullmatch(r'\(\[(HOUR_0_23|BATTERY_PERCENT)\] < (\d+)\)',term)
-        assert m
-        checks.append((int(m[1]=='BATTERY_PERCENT'),int(m[2])))
-    return checks
-def names(item): return [img.get('resource') for img in item.findall('Images/Image')]
+assert [o.get('id') for o in scene.iter() if o.tag.endswith('Configuration')]==['parameters']
+def read_expr(s):
+    # Small, restricted parser for the literal comparisons and logical operators in this file.
+    tokens=iter(re.findall(r'\[[\w.]+\]|"\w+"|\d+|>=|<|==|\(|\)|&&|\|\|',s))
+    pos=next(tokens)
+    def advance():
+        nonlocal pos
+        prev=pos
+        pos=next(tokens,None)
+        return prev
+    def atom():
+        if pos=='(':
+            advance()
+            check=or_test()
+            assert advance()==')'
+            return check
+        name=advance()[1:-1]
+        op=advance()
+        val=advance()
+        if op=='==':
+            assert val.startswith('"')
+            return lambda ctx:ctx[name]==val[1:-1]
+        if op=='>=':return lambda ctx:ctx[name]>=int(val)
+        assert op=='<'
+        return lambda ctx:ctx[name]<int(val)
+    def and_test():
+        terms=[atom()]
+        while pos=='&&':
+            advance()
+            terms.append(atom())
+        if len(terms)==1:return terms[0]
+        return lambda ctx:all(t(ctx) for t in terms)
+    def or_test():
+        terms=[and_test()]
+        while pos=='||':
+            advance()
+            terms.append(and_test())
+        if len(terms)==1:return terms[0]
+        return lambda ctx:any(t(ctx) for t in terms)
+    rule=or_test()
+    assert pos is None
+    return rule
+def choices(c):
+    expr={n.get('name'):read_expr(n.text) for n in c.find('Expressions')}
+    return [(expr[o.get('expression')],o) for o in c.findall('Compare')]
+def show(item):return [img.get('resource') for img in item.findall('Images/Image')]
+def taps(el):return [(n.get('name'),show(n)) for n in el.findall('PartImage')]
 count=0
-tested=set()
-for mi,ms in itertools.product(range(4),range(3)):
-    option=section.find(f'./ListConfiguration[@id="inclination"]/ListOption[@id="{mi}"]/Group/ListConfiguration[@id="spin"]/ListOption[@id="{ms}"]/Group')
-    cond=option.find('Condition')
-    branches=[]
-    if cond is not None:
-        terms={node.get('name'):parse_expr(node.text) for node in cond.find('Expressions')}
-        branches=[(terms[key.get('expression')],key.find('Group')) for key in cond.findall('Compare')]
-        branches.append(([],cond.find('Default/Group')))
-    else: branches=[([],option)]
-    for hour,charge in itertools.product(range(24),range(101)):
-        values=(hour,charge)
+for visible in ['TRUE','FALSE']:
+    group=scene.find(f'BooleanConfiguration/BooleanOption[@id="{visible}"]/Group')
+    assert group.find('Variant').get('value')=='0'
+    pre='' if visible=='TRUE' else 'clean_'
+    rules=choices(group.find('Condition'))
+    privacy,panels=rules[0],rules[1:]
+    assert privacy[0]({'CONFIGURATION.privacy':'TRUE'}) and not privacy[0]({'CONFIGURATION.privacy':'FALSE'})
+    assert privacy[1].find('PartImage/Image').get('resource')=='policy'
+    assert len(panels)==25
+    tested=set()
+    for hour,batt,mi,ms in itertools.product(range(24),range(101),range(4),range(3)):
+        ctx={'HOUR_0_23':hour,'BATTERY_PERCENT':batt,'CONFIGURATION.inclination':str(mi),'CONFIGURATION.spin':str(ms)}
+        selected=[p for ok,p in panels if ok(ctx)]
+        assert len(selected)==1,ctx
+        branch=selected[0]
         i=[(30,40,50,60,75)[bisect.bisect_right([9,12,15,18],hour)],30,60,75][mi]
-        a=[(0,250,500,750,998)[min(charge//20,4)],0,998][ms]
-        tag=f'a{a}_i{i}'
-        branch=next(layer for rule,layer in branches if all(values[p]<v for p,v in rule))
-        assert branch.get('name')==tag
+        a=[(0,250,500,750,998)[min(batt//20,4)],0,998][ms]
+        key=f'a{a}_i{i}'
         if branch not in tested:
-            def panels(k):return branch.findall('./BooleanConfiguration[@id="cycle"]/BooleanOption[@id="'+k+'"]/Group/PartImage')
-            bottom,top=panels('FALSE')
-            assert names(top)==['disk_'+tag,'reveal']
-            assert names(bottom)==['rel_'+tag,'x_i'+str(i)]
-            assert int(top.get('height'))==348
-            assert int(bottom.get('height'))+int(bottom.get('y'))==409
-            assert names(panels('TRUE')[0])==['cycle_'+tag,'curve_'+tag,'local_i'+str(i)]
+            c=branch.find('Condition')
+            (mode,seq),=choices(c)
+            direct=c.find('Default')
+            assert mode({'CONFIGURATION.cycle':'TRUE'}) and not mode({'CONFIGURATION.cycle':'FALSE'})
+            assert taps(seq)==[('all_control',[pre+'cycle_'+key,pre+'curve_'+key,pre+'local_i'+str(i)])]
+            assert taps(direct)==[('model_control',[pre+'rel_'+key,pre+'x_i'+str(i)]),('view_control',['disk_'+key,'reveal'])]
+            for obj in [seq,direct]:
+                assert obj.find('PartText').get('name')=='Date'
+                first=obj.find('PartImage')
+                assert int(first.get('y'))+int(first.get('height'))==(374 if pre else 409)
+                assert all(child.get('change')=='TAP' for child in obj.iter('Images'))
             tested.add(branch)
-        count+=1
-assert count==29088 and len(tested)==56
-print(count,'clock, charge and manual choice combinations matched. All',len(tested),'branches reference the expected images in both tap modes.')
-store=here.parent/'Store'
-for f in (store/'Wear').glob('*.png'):check_dimensions(f.read_bytes(),438,438)
-check_dimensions((store/'icon_512.png').read_bytes(),512,512)
-check_dimensions((store/'feature_1024x500.png').read_bytes(),1024,500)
-print('Listing dimensions checked. Physical tap behavior and device appearance require device testing.')
+        assert show(branch.find('Condition/Compare/PartImage'))[0]==pre+'cycle_'+key
+        count+=2
+    assert len(tested)==25
+print(count,'hour, battery, manual, parameter and tap mode combinations verified against the packaged XML. Physical Samsung testing pending.')

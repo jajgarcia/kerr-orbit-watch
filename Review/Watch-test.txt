@@ -1,0 +1,29 @@
+Kerr Orbit   |   Wear OS closed test   |   3.0.1 (30002)
+Package org.kerrorbit.wear
+
+On the Mac used to sign version 3.0.0, extract the whole folder and double-click
+“Sign Kerr Orbit.command”. If prompted, allow the matching Keychain request.
+The script uses the existing local key and checks its certificate against
+the 3.0.0 upload. It creates no new key and makes no network requests.
+If signing fails, keep the message for troubleshooting. Do not change macOS
+security settings, discard the previous app, or share the key or password.
+
+Return only KerrOrbit-3.0.1-play.aab from Finder for Google Play.
+An AAB is for publishing. Use the Play Store on the watch for installation
+once the update becomes available. Keep the current face installed.
+
+On-device test after updating
+
+1. In Galaxy Wearable, choose Kerr Orbit and Customize. Set inclination to
+   30°, spin to 0, and Show parameters on. Save. Check the watch.
+2. Set inclination to 75° and spin to 0.998. Save. The disk and RELXILL
+   spectrum should change. At fixed inclination XILLVER is independent of spin.
+3. Turn Show parameters off. Save. Look for the absence of the value row
+   on the disk, RELXILL and XILLVER. The model label and axes stay visible.
+4. With Tap to cycle 3 views off, tap the center for the disk or spectrum
+   and the switch at the bottom to change the model. Turn cycling on and save.
+   Each center tap should move to the next view, returning after three taps.
+5. Return both options to Auto and save. Inclination follows local time
+   (30°, 40°, 50°, 60°, 75° starting at 00, 09, 12, 15, 18 hours).
+   Spin follows watch battery (0, 0.25, 0.50, 0.75, 0.998 starting at
+   0%, 20%, 40%, 60%, 80%). The phone editor can show sample values.

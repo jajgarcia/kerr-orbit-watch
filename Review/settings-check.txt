@@ -1,0 +1,4 @@
+207 packaged graphics. Seven choice icons and all image dimensions verified.
+Version 30002, no executable code or requested permissions.
+116352 hour, battery, manual, parameter and tap mode combinations verified against the packaged XML. Physical Samsung testing pending.
+All 85 hidden-parameter layers preserve every pixel above the omitted readout.

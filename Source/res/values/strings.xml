@@ -11,7 +11,7 @@
   <string name="spin0">0</string>
   <string name="spin998">0.998</string>
   <string name="parameters">Show parameters</string>
-  <string name="cycle">Cycle all views with one tap</string>
+  <string name="cycle">Tap to cycle 3 views</string>
   <string name="model_control">Switch between RELXILL and XILLVER</string>
   <string name="view_control">Switch between black hole and spectrum</string>
   <string name="all_control">Cycle through black hole, RELXILL and XILLVER</string>

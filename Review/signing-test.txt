@@ -1,2 +1,0 @@
-Passed local signing, bundletool validation and key continuity, run 1
-Passed local signing, bundletool validation and key continuity, run 2
