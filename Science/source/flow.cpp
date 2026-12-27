@@ -23,7 +23,7 @@ int main(int argc,char**argv){
    atlas[j][i]=exp(q*.92+coarse-.52);
  }
  RGB lut[8192];for(int i=0;i<8192;i++)lut[i]=tint(i/512.);
- for(int inc:{75,60,30,50,40})for(double a:{.998,0.,.25,.5,.75}){
+ for(int inc:{87,20,35,55,72})for(double a:{.998,0.,.25,.5,.75}){
    auto key=tag(a,inc);
    FILE* f=fopen((string(argv[1])+"/"+key+".bin").c_str(),"rb");assert(f);
    vector<Hit> grid(W*W*16);assert(fread(grid.data(),sizeof(Hit),grid.size(),f)==grid.size());fclose(f);

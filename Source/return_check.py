@@ -25,19 +25,20 @@ for branch in wf.findall('Scene/BooleanConfiguration/BooleanOption/Group/Conditi
     h=int(panel.get('height'))
     assert panel.find("PartImage[@name='view_control']").get('renderMode')=='MASK'
     clear,solid=opts(panel,'view_control')
-    strip=panel.find('PartDraw')
-    assert strip.get('renderMode')=='MASK' and int(strip.get('y'))==243 and int(strip.get('height'))==h-243
+    assert panel.find('PartDraw') is None
     masks=[]
     for win in (clear,solid):
-        mask=Image.new('L',(438,h),255)
+        mask=Image.new('L',(438,h),0)
         mask.paste(win.getchannel('A'),(0,0))
         masks.append(mask)
     assert masks[0].crop((1,0,437,243)).getextrema()==(0,0)
-    assert masks[1].getextrema()==(255,255)
+    assert masks[1].crop((0,0,438,243)).getextrema()==(255,255)
     under=[]
+    dy=int(player.get('y'))-105
+    assert 0<=dy<=36
     for f in (0,6):
         bg=Image.new('RGBA',(438,h),'black')
-        bg.alpha_composite(read(gas,f).resize((438,243)))
+        bg.alpha_composite(read(gas,f).resize((438,243)),(0,dy))
         bg.paste('white',(120,220,318,230)) # stand-in for date
         under.append(bg)
     region=(1,0,437,243)
@@ -48,11 +49,12 @@ for branch in wf.findall('Scene/BooleanConfiguration/BooleanOption/Group/Conditi
         assert chart.size==(438,h) and chart.getextrema()[-1]==(255,255)
         for bg in under:
             opened=Image.composite(chart,bg,masks[1])
-            assert opened.tobytes()==chart.tobytes()
+            assert opened.crop(region).tobytes()==chart.crop(region).tobytes()
             closed=Image.composite(chart,bg,masks[0])
             assert closed.crop(region).tobytes()==bg.crop(region).tobytes()
             footer=(0,243,438,h)
-            assert closed.crop(footer).tobytes()==chart.crop(footer).tobytes()
+            assert closed.crop(footer).tobytes()==opened.crop(footer).tobytes()==bg.crop(footer).tobytes()
+            assert closed.crop((95,210,340,243)).tobytes()==bg.crop((95,210,340,243)).tobytes()
     start,first,second=opts(modes.find('Compare'),'all_control')
     assert start.tobytes()==clear.tobytes()
     assert first.tobytes()!=second.tobytes()

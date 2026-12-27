@@ -1,5 +1,6 @@
 """Generate the WFF 1 definition from explicit choices in the watch face editor."""
 from pathlib import Path
+from layout import DISK_DOWN
 import xml.etree.ElementTree as xml
 from itertools import product
 home=Path(__file__).resolve().parent
@@ -12,9 +13,9 @@ def dim(obj,a=0): n(obj,'Variant',mode='AMBIENT',target='alpha',value=a)
 def save(node,fn):
     xml.indent(node,space='  ')
     xml.ElementTree(node).write(home/'res'/fn,encoding='utf-8',xml_declaration=True)
-words={'watch_face_name':'Kerr Motion','gas':'Gas motion · Test 3','quiet':'Off','wake':'On wake · 3 seconds','loop':'Continuous while active','inclination':'Inclination','spin':'Spin',
+words={'watch_face_name':'Kerr Motion Edge','gas':'Gas motion · Test 5','quiet':'Off','wake':'On wake · 3 seconds','loop':'Continuous while active','inclination':'Inclination','spin':'Spin',
        'by_time':'Follow local time','by_charge':'Follow watch battery',
-       'inc30':'30°','inc60':'60°','inc75':'75°','spin0':'0','spin998':'0.998',
+       'inc20':'20°','inc55':'55°','inc87':'87°','spin0':'0','spin998':'0.998',
        'parameters':'Show parameters','cycle':'Tap to cycle 3 views',
        'model_control':'Switch between RELXILL and XILLVER',
        'view_control':'Switch between black hole and spectrum',
@@ -28,7 +29,7 @@ face=xml.Element('WatchFace',width='438',height='438')
 for key,value in [('CLOCK_TYPE','DIGITAL'),('PREVIEW_TIME','18:08:49')]:
     n(face,'Metadata',key=key,value=value)
 cfg=n(face,'UserConfigurations')
-for name,opts in [('inclination',['by_time','inc30','inc60','inc75']),('spin',['by_charge','spin0','spin998']),('gas',['wake','quiet','loop'])]:
+for name,opts in [('inclination',['by_time','inc20','inc55','inc87']),('spin',['by_charge','spin0','spin998']),('gas',['wake','quiet','loop'])]:
     config=n(cfg,'ListConfiguration',id=name,displayName=name,screenReaderText=name,defaultValue=0,icon="pick_"+opts[0])
     for k,opt in enumerate(opts):
         n(config,'ListOption',id=k,displayName=opt,screenReaderText=opt,icon="pick_"+opt)
@@ -77,8 +78,6 @@ date(scene,True)
 readout=n(scene,'BooleanConfiguration',id='parameters')
 for visible in ['TRUE','FALSE']:
     suff='full' if visible=='TRUE' else 'clean'
-    pre='' if visible=='TRUE' else 'clean_'
-    height=304 if visible=='TRUE' else 269
     root=group(n(readout,'BooleanOption',id=visible),'Active '+suff)
     dim(root)
     c=choose(root)
@@ -86,22 +85,23 @@ for visible in ['TRUE','FALSE']:
     policy=still(info,'Kerr Orbit privacy policy','policy',**frame())
     n(policy,'ScreenReader',stringId='policy_text')
     for ii,ss in product(range(5),range(5)):
-        angle=[30,40,50,60,75][ii]
+        angle=[20,35,55,72,87][ii]
         spin=[0,250,500,750,998][ss]
         tag=f'a{spin}_i{angle}'
         key=suff+'_'+tag
-        i=level('HOUR_0_23','inclination',[9,12,15,18],{0:1,3:2,4:3},ii)
+        i=level('HOUR_0_23','inclination',[9,12,15,18],{0:1,2:2,4:3},ii)
         a=level('BATTERY_PERCENT','spin',[20,40,60,80],{0:1,4:2},ss)
         layer=branch(c,key,i+' && '+a)
         # Keep the disk permanently mounted. Taps affect only ordinary PNGs.
         # One instance of the player per geometry, shared by both navigation modes.
         switch=choose(layer)
         stopped=branch(switch,'off_'+key,match('gas',1))
-        still(stopped,'Disk','thumb_'+tag,**frame(105,243))
+        disk_y=105+DISK_DOWN[angle]
+        still(stopped,'Disk','thumb_'+tag,**frame(disk_y,243))
         loop=branch(switch,'loop_'+key,match('gas',2))
         wake=n(switch,'Default')
         for parent,continuous in [(wake,False),(loop,True)]:
-            part=n(parent,'PartAnimatedImage',name='Gas flow',**frame(105,243))
+            part=n(parent,'PartAnimatedImage',name='Gas flow',**frame(disk_y,243))
             dim(part)
             opts=dict(repeat='TRUE') if continuous else dict(repeat='FALSE',loopCount=2,afterPlaying='THUMBNAIL')
             n(part,'AnimationController',play='ON_VISIBLE',resumePlayBack='FALSE',
@@ -110,18 +110,15 @@ for visible in ['TRUE','FALSE']:
         date(layer)
         modes=choose(layer)
         seq=branch(modes,'cycle_'+key,match('cycle','TRUE'))
-        still(seq,'Readout','legend_'+tag,**frame(348,61))
-        if pre:still(seq,'Cover','cover',**frame(374,35))
         tap(seq,'all_control',['window_clear','plot_curve_'+tag,'plot_local_i'+str(angle)],105,243)
         direct=n(modes,'Default')
-        # Mask only the static spectral panel, never the clock, disk, or dial.
-        # The bottom strip stays open so the model selector is always usable.
-        panel=n(direct,'Group',name='Spectrum panel',**frame(105,height))
-        tap(panel,'model_control',[pre+'rel_'+tag,pre+'x_i'+str(angle)],0,height)
-        strip=n(panel,'PartDraw',name='Footer aperture',renderMode='MASK',**frame(243,height-243))
-        n(n(strip,'Rectangle',**frame(0,height-243)),'Fill',color='#FFFFFF')
+        # Spectrum and model badge share the same 243-pixel clipping mask.
+        # A separate lower tap strip selects the model. It has no visible ink on the disk.
+        panel=n(direct,'Group',name='Spectrum panel',**frame(105,304))
+        tap(panel,'model_control',['rel_'+tag,'x_i'+str(angle)],0,304)
         top=tap(panel,'view_control',['window_clear','window_solid'],0,243)
         top.set('renderMode','MASK')
+        if visible=='TRUE':still(layer,'Readout','legend_'+tag,**frame(348,52))
         still(layer,'Indices','indices',**frame())
 clock=n(scene,'DigitalClock',**frame(25,108))
 dim(clock,149)

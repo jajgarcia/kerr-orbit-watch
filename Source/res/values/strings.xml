@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-  <string name="watch_face_name">Kerr Motion</string>
-  <string name="gas">Gas motion · Test 3</string>
+  <string name="watch_face_name">Kerr Motion Edge</string>
+  <string name="gas">Gas motion · Test 5</string>
   <string name="quiet">Off</string>
   <string name="wake">On wake · 3 seconds</string>
   <string name="loop">Continuous while active</string>
@@ -9,9 +9,9 @@
   <string name="spin">Spin</string>
   <string name="by_time">Follow local time</string>
   <string name="by_charge">Follow watch battery</string>
-  <string name="inc30">30°</string>
-  <string name="inc60">60°</string>
-  <string name="inc75">75°</string>
+  <string name="inc20">20°</string>
+  <string name="inc55">55°</string>
+  <string name="inc87">87°</string>
   <string name="spin0">0</string>
   <string name="spin998">0.998</string>
   <string name="parameters">Show parameters</string>

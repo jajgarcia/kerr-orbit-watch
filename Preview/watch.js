@@ -8,7 +8,7 @@ const minutes=()=>{let d=new Date();return d.getHours()*60+d.getMinutes()};
 const initial=()=>({inc:'auto',spin:'auto',gas:matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'wake',
   rel:true,params:true,cycle:false,view:'disk',sleep:false,live:true,minutes:minutes(),charge:85});
 function geometry(){
-  const i=state.inc==='auto'?[30,40,50,60,75][[9,12,15,18].filter(h=>state.minutes>=h*60).length]:+state.inc;
+  const i=state.inc==='auto'?[20,35,55,72,87][[9,12,15,18].filter(h=>state.minutes>=h*60).length]:+state.inc;
   const a=state.spin==='auto'?[0,250,500,750,998][Math.min(4,Math.floor(state.charge/20))]:+state.spin;
   return {i,a,key:'a'+a+'_i'+i};
 }
@@ -17,7 +17,8 @@ function fetchArt(key,i){
     const url='assets/x_i'+i+'.png';
     const promise=fetch('assets/'+key+'.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(async data=>{
       data.local=url;
-      await Promise.all(Object.values(data).map(src=>{const img=new Image();img.src=src;return img.decode()}));
+      data.localCycle='assets/plot_local_i'+i+'.png';
+      await Promise.all([data.thumb,data.orbit,data.rel,data.legend,data.local,data.plot_curve,data.localCycle].map(src=>{const img=new Image();img.src=src;return img.decode()}));
       return data;
     });
     cache.set(key,promise);
@@ -35,12 +36,13 @@ function stop(){
 function start(){
   stop();
   if(!active || state.sleep || state.gas==='off'||document.hidden)return;
-  $('motion').src=art.orbit;
+  // A fresh URL starts frame zero even on repeated wakes from a cached view.
+  $('motion').src=art.orbit+'#'+(++playbackId);
   $('motion').hidden=false;
   playing=true;
   if(state.gas==='wake')timer=setTimeout(stop,3000);
 }
-let art;
+let art, playbackId=0;
 function updateDial(){
   const disk=state.view==='disk',sleep=state.sleep,cycle=state.cycle;
   const name=state.rel?'RELXILL':'XILLVER';
@@ -51,19 +53,20 @@ function updateDial(){
   $('model').hidden=sleep||cycle;
   $('model').setAttribute('aria-label','Switch to '+(state.rel?'XILLVER':'RELXILL'));
   $('date').hidden=!sleep&&!disk;
-  $('overlay').hidden=sleep||(cycle&&disk);
-  $('overlay').style.clipPath='inset('+(disk?'79.934%':'0')+' 0 '+(cycle?'20.066%':state.params?'0':'11.513%')+' 0)';
-  $('legend').hidden=sleep||!cycle;
-  $('legend').style.clipPath=state.params?'none':'inset(0 0 57.38% 0)';
+  $('overlay').hidden=sleep||disk;
+  // Only the top 243 px of the panel are visible. Each tap mode has its own badge.
+  $('overlay').style.clipPath='inset(0 0 '+(61/304*100)+'% 0)';
+  $('legend').hidden=sleep||!state.params;
   $('still').hidden=sleep;
   if(art){
-    const src=state.rel?art.rel:art.local;
+    const src=cycle?(state.rel?art.plot_curve:art.localCycle):(state.rel?art.rel:art.local);
     if($('chart').getAttribute('src')!==src)$('chart').src=src;
     $('chart').alt=disk?'':name+' reflection spectrum from 1 to 100 keV';
   }
   const next=sleep?'wake the watch':disk?'see the '+(cycle?'RELXILL':name)+' spectrum':cycle&&state.rel?'see the XILLVER spectrum':'return to the disk';
   $('tap').setAttribute('aria-label',next[0].toUpperCase()+next.slice(1));
-  $('hint').textContent='Tap the '+(sleep?'watch':disk?'disk':'spectrum')+' to '+next+'.';
+  $('hint').textContent='Tap the '+(sleep?'watch':disk?'disk':'spectrum')+' to '+next+'.'+
+    (!sleep&&!disk&&!cycle?' Tap below '+name+' to change models.':'');
 }
 async function render(restart=false){
   const {i,a,key}=geometry();
@@ -88,6 +91,7 @@ async function render(restart=false){
     const data=await fetchArt(key,i);
     if(key!==requested||generation!==gen)return;
     art=data;active=key;
+    $('content').style.setProperty('--disk-top',((105+data.down)/438*100)+'%');
     $('still').src=art.thumb;
     $('legend').src=art.legend;
     updateDial();start();

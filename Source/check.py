@@ -1,4 +1,4 @@
-"""Exercise the actual packaged XML without executing Android code. Python 3 standard library."""
+"""Exercise the actual packaged XML without executing Android code. Python 3 with Pillow."""
 from pathlib import Path
 import bisect, itertools, re, struct, zipfile, xml.etree.ElementTree as ET
 
@@ -120,25 +120,27 @@ for visible in ['TRUE','FALSE']:
         selected=[p for ok,p in panels if ok(ctx)]
         assert len(selected)==1,ctx
         branch=selected[0]
-        i=[(30,40,50,60,75)[bisect.bisect_right([9,12,15,18],hour)],30,60,75][mi]
+        i=[(20,35,55,72,87)[bisect.bisect_right([9,12,15,18],hour)],20,55,87][mi]
         a=[(0,250,500,750,998)[min(batt//20,4)],0,998][ms]
         key=f'a{a}_i{i}'
         if branch not in tested:
             ctrl,modes=branch.findall('Condition')
             assert list(branch).index(ctrl)<list(branch).index(branch.find('PartText'))<list(branch).index(modes)
             assert branch.find('PartText').get('name')=='Date'
-            assert branch.find('PartImage/Image').get('resource')=='indices'
+            assert branch.find("PartImage[@name='Indices']/Image").get('resource')=='indices'
+            expected_y=str({20:105,35:105,55:107,72:115,87:141}[i])
             for gas in ['0','1','2']:
                 picked=[el for fn,el in choices(ctrl) if fn({'CONFIGURATION.gas':gas})]
                 assert len(picked)<=1
                 panel=picked[0] if picked else ctrl.find('Default')
                 if gas=='1':
                     assert panel.find('PartImage/Image').get('resource')=='thumb_'+key
+                    assert panel.find('PartImage').get('y')==expected_y
                     assert panel.find('PartAnimatedImage') is None
                     continue
                 part=panel.find('PartAnimatedImage')
                 assert part.find('Variant[@mode="AMBIENT"]').get('value')=='0'
-                assert part.get('y')=='105' and part.get('height')=='243'
+                assert part.get('y')==expected_y and part.get('height')=='243'
                 model=part.find('AnimatedImage')
                 assert model.get('resource')=='orbit_'+key and model.get('thumbnail')=='thumb_'+key
                 assert model.get('format')=='WEBP' and len(part.findall('AnimatedImage'))==1
@@ -150,14 +152,14 @@ for visible in ['TRUE','FALSE']:
             (mode,seq),=choices(modes)
             direct=modes.find('Default/Group')
             assert mode({'CONFIGURATION.cycle':'TRUE'}) and not mode({'CONFIGURATION.cycle':'FALSE'})
-            assert seq.find('PartImage/Image').get('resource')=='legend_'+key
-            assert (seq.find('PartImage[@name="Cover"]') is not None)==bool(pre)
+            legend=branch.find("PartImage[@name='Readout']/Image")
+            assert (legend is not None)==(visible=='TRUE')
+            if legend is not None:assert legend.get('resource')=='legend_'+key
             assert show(seq.find('PartImage[@name="all_control"]'))==['window_clear','plot_curve_'+key,'plot_local_i'+str(i)]
-            assert taps(direct)==[('model_control',[pre+'rel_'+key,pre+'x_i'+str(i)]),('view_control',['window_clear','window_solid'])]
-            assert direct.get('y')=='105' and int(direct.get('height'))==(269 if pre else 304)
+            assert taps(direct)==[('model_control',['rel_'+key,'x_i'+str(i)]),('view_control',['window_clear','window_solid'])]
+            assert direct.get('y')=='105' and int(direct.get('height'))==304
             assert direct.find('PartImage[@name="view_control"]').get('renderMode')=='MASK'
-            strip=direct.find('PartDraw[@renderMode="MASK"]')
-            assert strip.get('y')=='243' and int(strip.get('height'))==(26 if pre else 61)
+            assert direct.find('PartDraw') is None
             assert modes.find('.//PartAnimatedImage') is None and ctrl.find('.//Images') is None
             assert all(el.get('change')=='TAP' for el in modes.iter('Images'))
             tested.add(branch)

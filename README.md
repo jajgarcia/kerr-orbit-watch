@@ -1,10 +1,14 @@
-# Kerr Orbit for Wear OS
+# Kerr Motion Edge for Wear OS
 
 [Try the watch](https://jajgarcia.github.io/kerr-orbit/watch/) · [Interactive prototype](https://jajgarcia.github.io/kerr-orbit/watch/classic/) · [First preview](https://jajgarcia.github.io/kerr-orbit/watch/original/) · [Astrophysics lab](https://jajgarcia.github.io/kerr-orbit/)
 
-Kerr Orbit pairs a black hole image with its X-ray reflection spectrum. Tap the center to change views. The lower switch compares RELXILL and XILLVER. In automatic mode the time of day selects inclination and the battery level selects spin.
+Kerr Orbit pairs a black hole image with its X-ray reflection spectrum. Tap the center to change views. In automatic mode the time of day selects inclination and the battery level selects spin.
 
-The latest checkout is **Kerr Motion 4.0 Test 3**, the animated experimental face. [Kerr Orbit 3.0.1](https://github.com/jajgarcia/kerr-orbit-watch/tree/528c75c8c9b326d9795325492e4010071351cb9a) is the separate Google Play test build. The two packages can coexist. See the [motion notes](MOTION.md) for build instructions, [science notes](Science/README.md) for the model and [preview guide](Preview/README.md) for local browser testing.
+The latest checkout is **Kerr Motion Edge 4.0 Test 5**. The new grid covers 20°, 35°, 55°, 72° and 87°. Choose Off, three seconds on wake or continuous active motion. In two-view mode, tap below the model label to change spectra. In three-view mode, tap the center to cycle through all views.
+
+[Install and build](MOTION.md) · [Browser simulator](Preview/README.md) · [Science](Science/README.md) · [Verification](Tests/TEST5.md) · [Google Play release plan](PLAY.md)
+
+The approved Edge APK uses a separate application ID from Kerr Orbit 3.0.1. APKs and signing credentials stay outside Git. The browser repeats the animation independently of Wear OS.
 
 ## Version history
 
@@ -22,7 +26,8 @@ These commits import saved snapshots in development order. Their Git dates recor
 | [3.0.1](https://github.com/jajgarcia/kerr-orbit-watch/tree/528c75c8c9b326d9795325492e4010071351cb9a) | Restore option icons and parameter visibility controls. |
 | [4.0 Test 1](https://github.com/jajgarcia/kerr-orbit-watch/tree/2ed4904f77977c1d0701eda4ff2e5121fc8d3b9d) | Add an animated accretion disk. Continuous playback could stop after a round trip to the spectrum. |
 | [4.0 Test 2](https://github.com/jajgarcia/kerr-orbit-watch/tree/6b599833edd17bacd3010815d4f4f9b03c9dbd37) | Try a tap-triggered restart. A blackout and a time-only screen were reported during testing. |
-| [4.0 Test 3](https://github.com/jajgarcia/kerr-orbit-watch/tree/9cc080a57535e14066653392e576303e8c183579) | Move spectrum selection to an independent static overlay. Initial watch feedback was positive. Longer tests are ongoing. |
+| [4.0 Test 3](https://github.com/jajgarcia/kerr-orbit-watch/tree/9cc080a57535e14066653392e576303e8c183579) | Move spectrum selection to an independent static overlay. Initial watch feedback was positive. |
+| [4.0 Test 5](MOTION.md) | Includes the Test 4 Edge grid, preserves the approved disk and chart offsets and repairs continuous playback in the web simulator. |
 
 ## Build and test
 

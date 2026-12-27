@@ -6,7 +6,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 data = root / "data"
-angles = [30, 40, 50, 60, 75]
+angles = [20, 35, 55, 72, 87]
 pairs = [f"a{a}_i{i}" for a in (0, 250, 500, 750, 998) for i in angles]
 images = set()
 curves = set()

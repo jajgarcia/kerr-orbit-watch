@@ -10,7 +10,7 @@ int main(int argc,char** argv){
             assert(vacuum.trace(b*cos(t),b*sin(t)).order==(b<sqrt(27.)?-1:0));
     }
     assert(abs(isco(0)-6)<1e-9 && abs(isco(.998)-1.236970655175)<1e-9);
-    for(int inc:{30,40,50,60,75})for(double a:{0.,.25,.5,.75,.998}){
+    for(int inc:{87,20,35,55,72})for(double a:{0.,.25,.5,.75,.998}){
         Disk d(a,inc);
         std::vector<Hit> grid(n*n);
         double tilt=-6*pi/180, ct=cos(tilt),st=sin(tilt),s=scale(inc);

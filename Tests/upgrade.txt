@@ -1,0 +1,3 @@
+Verified identical signing certificate and application ID, version 40004 to 40005.
+All 25 stills and 450 motion frames cleared the date brightness check. Animation files and the ambient image are unchanged.
+60 plot images matched the requested offsets pixel for pixel. Static labels and switches were unchanged.

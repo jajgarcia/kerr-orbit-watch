@@ -26,18 +26,18 @@ def save(tag,F):
     Y=(E**2*F/(hi-lo))[mask]
     print(tag,'min max',Y.min(),Y.max(), flush=True)
     np.savetxt('data/'+tag+'.csv',np.c_[E[mask],Y],delimiter=',',fmt='%.12g',header='E_keV,E2_dN_dE',comments='')
-for i in (30,40,50,60,75):
+for i in (30,20,35,55,72,87):
     pars=[2,1,300,3.1,0,i,-1]
     raw=calc('xillver',pars)
     if i==30:
         print('XILLVER default vs model repo',np.max(abs(raw[mask]/x[mask]-1.)))
     Y=calc('xillver',pars[:-1]+[3])
-    save('x_i'+str(i),Y)
-for i in (30,40,50,60,75):
+    if i!=30:save('x_i'+str(i),Y)
+for i in (30,20,35,55,72,87):
     for a in (0.,.25,.5,.75,.998):
         pars=[3,3,15,a,i,-1,400,0,2,3.1,1,300,3]
         flux=calc('relxill',pars)
         tag='a%d_i%d'%(round(a*1000),i)
-        save(tag,flux)
+        if i!=30:save(tag,flux)
         if a==.998 and i==30:
             print('RELXILL default vs model repo',np.max(abs(flux[mask]/r[mask]-1.)))

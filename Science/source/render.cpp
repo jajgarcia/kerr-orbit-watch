@@ -59,7 +59,7 @@ vector<double> blur(const vector<double>&pix,int n,double sigma){
 int main(int argc,char**argv){
     if(argc<4){fprintf(stderr,"usage: render cache_directory supersample output_dir [display_scale]\n");return 1;}
     const int factor=atoi(argv[2]),N=438*factor,scale=argc>4?atoi(argv[4]):1,n=438*scale,k=factor/scale;assert(factor%scale==0);
-    for(int inc:{30,40,50,60,75})for(double a:{0.,.25,.5,.75,.998}){
+    for(int inc:{87,20,35,55,72})for(double a:{0.,.25,.5,.75,.998}){
         auto name=tag(a,inc);
         FILE*f=fopen((string(argv[1])+"/"+name+".bin").c_str(),"rb");assert(f);
         vector<Hit> grid(N*N);
