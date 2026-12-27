@@ -13,7 +13,7 @@ def dim(obj,a=0): n(obj,'Variant',mode='AMBIENT',target='alpha',value=a)
 def save(node,fn):
     xml.indent(node,space='  ')
     xml.ElementTree(node).write(home/'res'/fn,encoding='utf-8',xml_declaration=True)
-words={'watch_face_name':'Kerr Motion Edge','gas':'Gas motion · Test 5','quiet':'Off','wake':'On wake · 3 seconds','loop':'Continuous while active','inclination':'Inclination','spin':'Spin',
+words={'watch_face_name':'Kerr Motion Edge','gas':'Gas motion','quiet':'Off','wake':'On wake · 3 seconds','loop':'Continuous while active','inclination':'Inclination','spin':'Spin',
        'by_time':'Follow local time','by_charge':'Follow watch battery',
        'inc20':'20°','inc55':'55°','inc87':'87°','spin0':'0','spin998':'0.998',
        'parameters':'Show parameters','cycle':'Tap to cycle 3 views',

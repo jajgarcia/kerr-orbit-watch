@@ -4,11 +4,11 @@
 
 Kerr Orbit pairs a black hole image with its X-ray reflection spectrum. Tap the center to change views. In automatic mode the time of day selects inclination and the battery level selects spin.
 
-The latest checkout is **Kerr Motion Edge 4.0 Test 5**. The new grid covers 20°, 35°, 55°, 72° and 87°. Choose Off, three seconds on wake or continuous active motion. In two-view mode, tap below the model label to change spectra. In three-view mode, tap the center to cycle through all views.
+This release branch prepares **Kerr Motion Edge 4.0.0** for the existing Kerr Orbit Play listing. The approved Test 5 snapshot remains on main. The new grid covers 20°, 35°, 55°, 72° and 87°. Choose Off, three seconds on wake or continuous active motion. In two-view mode, tap below the model label to change spectra. In three-view mode, tap the center to cycle through all views.
 
 [Install and build](MOTION.md) · [Browser simulator](Preview/README.md) · [Science](Science/README.md) · [Verification](Tests/TEST5.md) · [Google Play release plan](PLAY.md)
 
-The approved Edge APK uses a separate application ID from Kerr Orbit 3.0.1. APKs and signing credentials stay outside Git. The browser repeats the animation independently of Wear OS.
+The archived Edge Test 5 APK uses a separate application ID from Kerr Orbit 3.0.1. The release candidate restores `org.kerrorbit.wear`; confirm code 40006 in Play Console before uploading a signed bundle. Build with `bash Source/build.sh`. APKs, AABs and signing credentials stay outside Git. The browser repeats the animation independently of Wear OS.
 
 ## Version history
 
@@ -34,3 +34,5 @@ These commits import saved snapshots in development order. Their Git dates recor
 The watch definition lives in [Source](Source). Android package names and version codes are in each snapshot’s manifest. The Watch Face Format resources include ready-to-use disk and spectrum assets. [Tests](Tests) holds the archived checks. The preview is a browser simulation. Its timing and power use do not establish watch performance.
 
 The archived readmes describe the original distribution kits. Compiled APKs, app bundles, signing credentials and standalone 2.0 preview images are excluded from this source history. [Archive checksums](ARCHIVES.sha256) identify the original inputs. Keep signing keys outside Git.
+
+[4.0.0 candidate verification](Tests/RELEASE-4.0.0.md) · No release has been uploaded to Google Play.
